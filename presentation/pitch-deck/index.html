@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lieli by Loculie</title>
+<meta name="claude:search" content="A storybook-styled pitch deck for Lieli, a small AI wellbeing and reminder companion robot. Slides move sideways and include an animated OLED face, an animated AI pipeline, a live intent router you can type into, PCB and enclosure renders, and speaker notes for five presenters. Warm dark cocoa ground with gold sparkles, sage leaves and terracotta script.">
+<style>
+/* fonts are bundled in ./fonts so the deck works offline */
+@font-face{font-family:Fraunces;src:url(fonts/fraunces-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Fraunces;src:url(fonts/fraunces-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Pinyon Script';src:url(fonts/pinyon-script-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Quicksand;src:url(fonts/quicksand-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Quicksand;src:url(fonts/quicksand-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Quicksand;src:url(fonts/quicksand-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Quicksand;src:url(fonts/quicksand-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+
+/* IDEA  Loculie's storybook night: cocoa ground sprinkled with gold sparkles, sage and bark leaves, rose dots; fireflies drift; Lieli's own OLED eyes are the recurring picture
+   TYPE  Fraunces for titles, Pinyon Script for the little storybook lines, Quicksand for everything else */
+:root{color-scheme:dark;--bg:#211b18;--bg2:#2a221e;--panel:#2c2420;--panel2:#352b26;--line:#4b3d35;--ink:#f6ead8;--mute:#cdbca8;--gold:#f7c25b;--terra:#e8693f;--sage:#8fae78;--rose:#d9929a;--bark:#8a5634;--oled:#0b0a0a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Quicksand,system-ui,sans-serif;overflow:hidden}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.06;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(30px,3.6vw,52px)}h3{font-size:20px;font-weight:600}
+p{margin:0 0 .6em;max-width:64ch}
+.sc{font-family:"Pinyon Script",cursive;color:var(--terra);font-size:clamp(28px,2.6vw,40px);line-height:1;display:block;margin-bottom:6px}
+.mute{color:var(--mute)}.gold{color:var(--gold)}.terra{color:var(--terra)}.sage{color:var(--sage)}.rose{color:var(--rose)}
+button{font:600 15px Quicksand,sans-serif;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer;transition:border-color .2s,background .2s}
+button:hover{border-color:var(--gold)}button:focus-visible,input:focus-visible,label:focus-within{outline:2px solid var(--gold);outline-offset:2px}
+button.on{background:var(--gold);color:#2a1d12;border-color:var(--gold)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+/* ground: storybook pattern + fireflies */
+.ground{position:fixed;inset:0;z-index:0;pointer-events:none;background-color:var(--bg);
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M20 12 L22 20 L30 22 L22 24 L20 32 L18 24 L10 22 L18 20Z' fill='%23b8873a' opacity='.55'/%3E%3Cpath d='M78 70 L79.5 76 L86 77.5 L79.5 79 L78 85 L76.5 79 L70 77.5 L76.5 76Z' fill='%23b8873a' opacity='.45'/%3E%3Cellipse cx='75' cy='22' rx='4' ry='9' transform='rotate(40 75 22)' fill='%236f8f5e' opacity='.42'/%3E%3Cellipse cx='22' cy='80' rx='4' ry='9' transform='rotate(-35 22 80)' fill='%238a4a2e' opacity='.42'/%3E%3Cellipse cx='104' cy='104' rx='3.5' ry='8' transform='rotate(25 104 104)' fill='%236f8f5e' opacity='.35'/%3E%3Ccircle cx='50' cy='48' r='3.2' fill='%238a5560' opacity='.6'/%3E%3Ccircle cx='108' cy='44' r='3' fill='%238a5560' opacity='.5'/%3E%3Ccircle cx='50' cy='104' r='3' fill='%238a5560' opacity='.45'/%3E%3C/svg%3E");background-size:120px 120px}
+.ground::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 20%,rgba(33,27,24,.15),rgba(33,27,24,.78) 75%)}
+#flies{position:fixed;inset:0;z-index:1;pointer-events:none;width:100%;height:100%}
+/* deck */
+.deck{position:relative;z-index:2;display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;height:100%;scroll-snap-align:start;overflow-y:auto;position:relative;padding:clamp(22px,4.5vh,60px) max(5vw,16px) 100px}
+.wrap{max-width:1240px;margin:0 auto;display:grid;gap:clamp(14px,2.6vh,28px);min-height:100%;align-content:center}
+.head{display:grid;gap:8px}.head p{color:var(--mute);font-size:clamp(16px,1.25vw,19px);margin:0}
+.panel{background:rgba(44,36,32,.82);border:1px solid var(--line);border-radius:22px;padding:20px;backdrop-filter:blur(3px)}
+/* reveal animation: children with .rv rise in when their slide is active */
+.rv{opacity:0;transform:translateY(22px);filter:blur(6px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1),filter .7s;transition-delay:calc(var(--d,0)*110ms)}
+.slide.in .rv{opacity:1;transform:none;filter:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;filter:none}}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;color:var(--mute);background:rgba(53,43,38,.7)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.fg b{display:block;font:700 clamp(28px,2.8vw,44px)/1 Fraunces,serif;color:var(--gold)}
+.fg span{font-size:14px;color:var(--mute)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:14px}
+.fg{border-top:1px solid var(--line);padding-top:10px}
+/* placeholders (product photos, videos, website screens) */
+.ph{position:relative;border:2px dashed #b98a3f;border-radius:20px;display:grid;place-items:center;text-align:center;padding:18px;background:rgba(44,36,32,.6);overflow:hidden;min-height:160px}
+.ph .in{display:grid;gap:6px;justify-items:center;max-width:34ch}
+.ph .in b{font:700 16px Quicksand,sans-serif}
+.ph .in span{font-size:13px;color:var(--mute)}
+.ph label{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;cursor:pointer;font:600 14px Quicksand,sans-serif;background:var(--panel2);margin-top:4px}
+.ph input{position:absolute;width:1px;height:1px;opacity:0}
+.ph>img.fill,.ph>video.fill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;border-radius:18px}
+.ph.has{border-style:solid;border-color:var(--line)}
+.ph.has .in{display:none}
+/* HUD + notes */
+.hud{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:10px max(16px,3vw);background:linear-gradient(transparent,rgba(33,27,24,.95) 45%);z-index:5;flex-wrap:wrap}
+.hud .sp{flex:1}
+#stars{display:flex;gap:6px;align-items:center}
+#stars i{width:12px;height:12px;display:block;cursor:pointer;background:var(--line);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);transition:background .3s,transform .3s}
+#stars i.on{background:var(--gold);transform:scale(1.35)}
+#stars i.done{background:#a5793a}
+.hud .ttl{font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34vw}
+#clock{font-variant-numeric:tabular-nums;font-size:14px;color:var(--mute);min-width:4.5em;text-align:right;cursor:pointer}
+@media(max-width:700px){.hud .ttl,#fs,#stars{display:none}}
+.notes{position:fixed;right:max(16px,3vw);bottom:78px;width:min(480px,calc(100vw - 32px));max-height:55vh;overflow:auto;background:#2f2622;border:1px solid var(--line);border-radius:18px;padding:16px 18px;z-index:6;font-size:15px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.notes .who{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:6px}
+.notes .who b{font:700 18px Fraunces,serif;color:var(--gold)}
+.notes p{margin:0 0 .5em}
+.note{display:none}
+@media(max-height:800px) and (min-width:901px){.slide{padding-top:16px;padding-bottom:80px}.wrap{gap:12px}h2{font-size:clamp(26px,2.9vw,40px)}.sc{font-size:28px}}
+</style>
+<div class="ground" aria-hidden="true"></div>
+<canvas id="flies" aria-hidden="true"></canvas>
+
+<main class="deck" id="deck">
+
+<!-- 1 TITLE -->
+<style>
+.t1{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.1fr);gap:clamp(20px,4vw,64px);align-items:center;min-height:calc(100vh - 160px);max-width:1240px;margin:0 auto}
+@media(max-width:900px){.t1{grid-template-columns:minmax(0,1fr)}}
+.arch{position:relative;aspect-ratio:680/800;max-height:72vh;width:100%;margin:auto;border:2px dashed #d9a441;border-radius:999px 999px 18px 18px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 38%,rgba(247,194,91,.16),transparent 62%)}
+.arch.has{border-style:solid;border-color:var(--line)}
+.arch>img.fill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bot{width:72%;display:grid;gap:14px;justify-items:center}
+.bot .scr{width:100%;aspect-ratio:2/1;background:var(--oled);border-radius:16px;border:6px solid #3d322c;box-shadow:0 0 0 2px #5a4a40,0 20px 60px rgba(0,0,0,.5),0 0 60px rgba(247,194,91,.12)}
+.bot .scr svg{width:100%;height:100%;display:block}
+.bot .glow{width:22%;aspect-ratio:1;border-radius:50%;background:var(--gold);box-shadow:0 0 30px 10px rgba(247,194,91,.55);transition:background .6s,box-shadow .6s}
+.arch .tag{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:12px;color:var(--mute)}
+.t1 h1{font-size:clamp(46px,5.8vw,86px)}
+.t1 .lead{font-size:clamp(17px,1.35vw,20px);color:#e4d3bd;max-width:48ch}
+.team{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:var(--mute)}
+.team b{color:var(--ink);font-weight:600}
+.promises{display:grid;gap:10px}
+.promises div{display:flex;gap:12px;align-items:center;font-weight:600}
+.promises svg{width:24px;height:24px;flex:none}
+</style>
+<section class="slide" id="s1" data-t="Lieli by Loculie">
+  <div class="t1">
+    <div class="arch rv" data-ph="img/lieli-hero.jpg" style="--d:1">
+      <div class="bot"><div class="scr"><svg class="oled" data-face="happy" viewBox="0 0 128 64" role="img" aria-label="Lieli's animated OLED eyes"></svg></div><div class="glow" id="heroGlow"></div></div>
+      <span class="tag">Product photo goes here: drop it on the arch or save it as img/lieli-hero.jpg</span>
+    </div>
+    <div style="display:grid;gap:18px">
+      <span class="sc rv">Once Upon a Quiet Moment&hellip;</span>
+      <h1 class="rv" style="--d:1">Lieli, a tiny friend with a very big heart</h1>
+      <p class="lead rv" style="--d:2">An AI wellbeing and reminder companion that whispers kind words, breathes slowly beside you, and gently reminds you to sip your water and take your medicine. Proposed as <b>PocketPal</b>; grown up as <b>Lieli by Loculie</b>.</p>
+      <div class="promises rv" style="--d:3">
+        <div><svg viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="none" stroke="#f7c25b" stroke-width="1.6"/></svg>Kind words, whispered just when you need them</div>
+        <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#8fae78" stroke-width="1.6"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="#8fae78" stroke-width="1.6"/><circle cx="12" cy="12" r="1.8" fill="#8fae78"/></svg>Slow, calming breaths, shared together</div>
+        <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#d9929a" stroke-width="1.6"/><path d="M12 7v5l3.5 2" fill="none" stroke="#d9929a" stroke-width="1.6" stroke-linecap="round"/></svg>Tiny reminders that never nag</div>
+      </div>
+      <div class="chips rv" style="--d:4"><span class="chip">EC-212 Artificial Intelligence</span><span class="chip">DE-45 Mechatronics &middot; Syndicate C</span><span class="chip">Col. Atif Sohail</span></div>
+      <div class="team rv" style="--d:5"><b>Ebad Naeem</b><b>Farhan Shahid</b><b>Khadija Siddiqui</b><b>Khizer Kashif</b><b>Noor ul Ain Javaid</b></div>
+    </div>
+  </div>
+  <div class="note" data-who="Ebad" data-time="0:20"><p>Assalam-o-alaikum. We are Loculie, five mechatronics students from DE-45, and this is Lieli: a tiny companion robot that talks with you, breathes with you, and reminds you to drink water and take your medicine.</p><p>You may know it from our proposal as PocketPal. Over the semester it got a face, a body and a name. In the next eight minutes we'll show you how the AI works, how we built it, and then it will speak for itself.</p></div>
+</section>
+
+<!-- 2 PROBLEM -->
+<style>
+.prob{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:center}
+@media(max-width:900px){.prob{grid-template-columns:minmax(0,1fr)}}
+.who3{display:grid;gap:12px}
+.who3 .panel{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:start}
+.who3 .ic{grid-row:span 2;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:700 20px Fraunces,serif;color:#2a1d12}
+.who3 p{margin:0;font-size:15px;color:var(--mute)}
+.phone{position:relative;width:min(300px,80%);aspect-ratio:9/16;margin:auto;border-radius:36px;border:8px solid #3d322c;background:linear-gradient(#2d2521,#1a1513);overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.phone .time{position:absolute;top:18%;left:0;right:0;text-align:center;font:600 46px Quicksand,sans-serif;color:#e9dccb}
+.nt{position:absolute;left:8%;right:8%;top:44%;background:rgba(246,234,216,.95);color:#2a1d12;border-radius:16px;padding:10px 12px;font-size:13px;display:grid;gap:2px;animation:swipe 4.5s infinite cubic-bezier(.4,.0,.2,1)}
+.nt b{font-size:13px}
+.nt:nth-child(3){top:58%;animation-delay:1.5s}.nt:nth-child(4){top:72%;animation-delay:3s}
+@keyframes swipe{0%{transform:translateX(0) scale(.92);opacity:0}12%{transform:none;opacity:1}55%{transform:none;opacity:1}72%{transform:translateX(130%) rotate(6deg);opacity:0}100%{transform:translateX(130%);opacity:0}}
+.swipe{text-align:center;color:var(--mute);font-size:14px;margin-top:10px}
+</style>
+<section class="slide" id="s2" data-t="The quiet trouble">
+  <div class="wrap">
+    <div class="head"><span class="sc rv">The Quiet Trouble</span><h2 class="rv" style="--d:1">Stress, forgotten water and missed medicine hide inside busy days</h2></div>
+    <div class="prob">
+      <div class="who3">
+        <div class="panel rv" style="--d:2"><span class="ic" style="background:var(--gold)">S</span><h3>University students</h3><p>Exam stress, low motivation, long study hours without a break or a glass of water.</p></div>
+        <div class="panel rv" style="--d:3"><span class="ic" style="background:var(--sage)">O</span><h3>Older adults</h3><p>Medicine and hydration on time, and a friendly voice in a quiet room.</p></div>
+        <div class="panel rv" style="--d:4"><span class="ic" style="background:var(--rose)">C</span><h3>Caregivers and family</h3><p>A simple way to set reminders for someone they love, and see that they were done.</p></div>
+        <p class="rv" style="--d:5;font-size:clamp(16px,1.3vw,19px)">Phone apps already send reminders and affirmations. <b class="terra">They are easy to swipe away</b>, and a screen can't sit beside you and breathe with you.</p>
+      </div>
+      <div class="rv" style="--d:3">
+        <div class="phone" aria-hidden="true"><div class="time">9:41</div><div class="nt"><b>Hydrate!</b>Time to drink water</div><div class="nt"><b>Medicine</b>Evening dose due</div><div class="nt"><b>Daily calm</b>Take a breath today</div></div>
+        <p class="swipe">Notifications arrive&hellip; and get swiped away.</p>
+      </div>
+    </div>
+  </div>
+  <div class="note" data-who="Khadija" data-time="0:35"><p>Think about a normal day for a student before exams, or for our grandparents at home. Stress builds quietly, water gets forgotten, and medicine is easy to miss.</p><p>Phone apps already try to help, but look at this phone: the reminders arrive and we swipe them away without thinking. A notification has no presence. It can't sit with you or breathe with you. We wanted something you actually notice, something that feels kind rather than nagging.</p></div>
+</section>
+
+<!-- 3 MEET LIELI -->
+<style>
+.meet{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px}
+@media(max-width:900px){.meet{grid-template-columns:minmax(0,1fr)}}
+.meet .imgs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.meet .imgs .ph{min-height:clamp(150px,24vh,260px)}
+.cad{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#e9eaee;position:relative}
+.cad img{width:100%;height:100%;object-fit:contain;display:block}
+.cad span{position:absolute;left:10px;bottom:8px;font-size:12px;color:#3a3a3a;background:rgba(255,255,255,.8);padding:2px 8px;border-radius:999px}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.feat div{border-top:1px solid var(--line);padding-top:8px}
+.feat b{display:block;font-size:16px}.feat span{font-size:14px;color:var(--mute)}
+.not{border-left:3px solid var(--terra);padding-left:12px;font-size:15px;color:var(--mute)}
+</style>
+<section class="slide" id="s3" data-t="Meet Lieli">
+  <div class="wrap">
+    <div class="head"><span class="sc rv">Meet Your Lieli</span><h2 class="rv" style="--d:1">A desk companion that listens, answers and shows how it feels</h2>
+      <p class="rv" style="--d:2">Hold the talk button and speak. Lieli replies in a soft voice, with matching eyes, a coloured glow and a little nod or tilt of the head.</p></div>
+    <div class="meet">
+      <div class="imgs">
+        <div class="cad rv" style="--d:2"><img src="img/enclosure-iso.jpg" alt="SolidWorks render of the Lieli enclosure: rounded body with cat ears, button bay and speaker grilles"><span>CAD render</span></div>
+        <div class="ph rv" data-ph="img/lieli-side.jpg" style="--d:3"><div class="in"><b>Photo: finished Lieli</b><span>Three-quarter view on a desk, warm light. Save as img/lieli-side.jpg or drop here.</span><label>Choose image<input type="file" accept="image/*,video/*"></label></div></div>
+        <div class="ph rv" data-ph="img/lieli-hand.jpg" style="--d:4"><div class="in"><b>Photo: Lieli in a hand</b><span>Shows the size. img/lieli-hand.jpg</span><label>Choose image<input type="file" accept="image/*,video/*"></label></div></div>
+        <div class="ph rv" data-ph="img/lieli-glow.jpg" style="--d:5"><div class="in"><b>Photo: glowing at night</b><span>Breathing light in a dark room. img/lieli-glow.jpg</span><label>Choose image<input type="file" accept="image/*,video/*"></label></div></div>
+      </div>
+      <div class="panel rv" style="--d:3;display:grid;gap:16px;align-content:start">
+        <h3>What Lieli can do</h3>
+        <div class="feat">
+          <div><b class="gold">Affirmations</b><span>kind words when you feel low</span></div>
+          <div><b class="sage">Grounding</b><span>paced breathing and 5-4-3-2-1</span></div>
+          <div><b class="gold">Motivation</b><span>one tiny next step to start</span></div>
+          <div><b class="rose">Reminders</b><span>water and medicine, spoken or set from a web page</span></div>
+          <div><b>Chat</b><span>short, warm small talk</span></div>
+          <div><b>Offline mode</b><span>reminders and exercises still work without Wi-Fi</span></div>
+        </div>
+        <p class="not">Lieli is a companion, not a medical device: it never diagnoses, never gives dose advice, and points to real people in a crisis.</p>
+      </div>
+    </div>
+  </div>
+  <div class="note" data-who="Khadija" data-time="0:35"><p>So we built Lieli. You hold the talk button and speak naturally. Lieli answers out loud, and its whole body reacts: the eyes change, the light changes colour, the head nods or tilts.</p><p>It does the five things we promised in the proposal: affirmations, grounding exercises, motivation, and water and medicine reminders, plus friendly chat. And it keeps working offline. One thing it will never do is act like a doctor. Ebad will now show you the brain behind it.</p></div>
+</section>
+
+<!-- 4 PIPELINE -->
+<style>
+.pipe{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;align-items:stretch}
+@media(max-width:1000px){.pipe{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.nd{position:relative;background:rgba(44,36,32,.9);border:1px solid var(--line);border-radius:18px;padding:14px 12px;display:grid;gap:4px;align-content:start;transition:border-color .35s,box-shadow .35s,transform .35s}
+.nd .n{font:700 13px Quicksand,sans-serif;color:var(--mute)}
+.nd b{font:700 17px Fraunces,serif;line-height:1.15}
+.nd span{font-size:13px;color:var(--mute)}
+.nd.hot{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 34px rgba(247,194,91,.35);transform:translateY(-4px)}
+.nd.safe.hot{border-color:var(--terra);box-shadow:0 0 0 1px var(--terra),0 0 34px rgba(232,105,63,.4)}
+.wire{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--line),var(--line));position:relative;overflow:hidden;margin:2px 4% 0}
+.wire i{position:absolute;top:0;bottom:0;width:12%;border-radius:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent);animation:run 2.8s linear infinite}
+@keyframes run{from{left:-12%}to{left:100%}}
+.models{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:12px}
+.models .panel{padding:14px 16px}
+.models b{display:block;font-size:15px}.models span{font-size:14px;color:var(--mute)}
+</style>
+<section class="slide" id="s4" data-t="How Lieli thinks">
+  <div class="wrap">
+    <div class="head"><span class="sc rv">How Lieli Thinks</span><h2 class="rv" style="--d:1">One button press becomes speech, a decision, a voice and a gesture</h2>
+      <p class="rv" style="--d:2">The ESP32-S3 records and reacts; a small Python server on a laptop runs the heavy AI. Every reply comes back as one JSON action that drives the whole body.</p></div>
+    <div class="pipe rv" style="--d:3" id="pipe">
+      <div class="nd"><span class="n">1 · ESP32-S3</span><b>Listen</b><span>INMP441 mic, 16 kHz push-to-talk, sent over Wi-Fi</span></div>
+      <div class="nd"><span class="n">2 · STT</span><b>Whisper</b><span>faster-whisper base.en, on the laptop</span></div>
+      <div class="nd safe"><span class="n">3 · Safety gate</span><b>Check first</b><span>crisis and medical phrases never reach the LLM</span></div>
+      <div class="nd"><span class="n">4 · Intent</span><b>Route</b><span>fast rules for exercises, LLM for the rest</span></div>
+      <div class="nd"><span class="n">5 · LLM</span><b>Decide</b><span>strict JSON: intent, reply, face, reminder</span></div>
+      <div class="nd safe"><span class="n">6 · Output gate</span><b>Speak safely</b><span>blocks doses and diagnoses; scripts if it fails</span></div>
+      <div class="nd"><span class="n">7 · Body</span><b>Express</b><span>Piper voice, OLED eyes, RGB glow, servo gesture</span></div>
+    </div>
+    <div class="wire rv" style="--d:3" aria-hidden="true"><i></i></div>
+    <div class="models">
+      <div class="panel rv" style="--d:4"><b>Speech-to-text</b><span>Whisper (faster-whisper, CPU int8). Swappable for Groq's hosted Whisper.</span></div>
+      <div class="panel rv" style="--d:5"><b>Language model</b><span>OpenAI-compatible API: Groq gpt-oss-20b in our build; Gemini or a local Ollama model with one line of config.</span></div>
+      <div class="panel rv" style="--d:6"><b>Text-to-speech</b><span>Piper neural TTS, LibriTTS-R voice, speaker 29, resampled to 16 kHz for the shared I2S clock.</span></div>
+      <div class="panel rv" style="--d:7"><b>Memory and reminders</b><span>Short chat history per device; reminders in SQLite, mirrored to the ESP32 and its DS3231 clock.</span></div>
+    </div>
+  </div>
+  <div class="note" data-who="Ebad" data-time="0:50"><p>Here is the brain. When you hold the button, the ESP32 records your voice at 16 kilohertz and sends it over Wi-Fi to our Python server. Whisper turns it into text.</p><p>Before any language model sees that text, a safety gate checks it. Then an intent router decides: breathing exercises are always scripted, everything else goes to the LLM, which must answer in strict JSON: the intent, a short reply, which face to make, and any reminder to set. The reply passes a second safety gate, Piper turns it into speech, and one JSON action drives the eyes, light, head and speaker together.</p><p>Every stage is swappable: local, cloud, or fully offline.</p></div>
+</section>
+
+<!-- 5 TRY IT -->
+<style>
+.try{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px}
+@media(max-width:900px){.try{grid-template-columns:minmax(0,1fr)}}
+.ask{display:flex;gap:8px;flex-wrap:wrap}
+.ask input{flex:1 1 16em;font:500 16px Quicksand,sans-serif;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:999px;min-height:48px;padding:0 18px}
+.eg{display:flex;flex-wrap:wrap;gap:8px}
+.eg button{font-size:14px;min-height:38px;padding:0 14px}
+.steps{display:grid;gap:8px}
+.st{display:grid;grid-template-columns:9em minmax(0,1fr);gap:12px;align-items:center;padding:10px 14px;border-radius:14px;background:rgba(53,43,38,.6);border:1px solid transparent;opacity:.45;transition:opacity .35s,border-color .35s}
+.st.lit{opacity:1;border-color:var(--line)}
+.st.stop{border-color:var(--terra)}
+.st .k{font-size:13px;font-weight:700;color:var(--mute)}
+.st .v{font-weight:600}
+.out{display:grid;gap:14px;justify-items:center;align-content:start}
+.out .scr{width:100%;max-width:360px;aspect-ratio:2/1;background:var(--oled);border-radius:14px;border:6px solid #3d322c}
+.out .scr svg{width:100%;height:100%;display:block}
+.out .row{display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap}
+.led{width:54px;height:54px;border-radius:50%;transition:background .5s,box-shadow .5s}
+.say{font-size:16px;background:rgba(53,43,38,.7);border-radius:16px;padding:12px 16px;border:1px solid var(--line);min-height:4.2em;width:100%}
+.say i{color:var(--mute);font-size:13px;display:block;font-style:normal;margin-bottom:2px}
+</style>
+<section class="slide" id="s5" data-t="Try the router">
+  <div class="wrap">
+    <div class="head"><span class="sc rv">Try It Yourself</span><h2 class="rv" style="--d:1">Type what you'd say to Lieli and watch it decide</h2>
+      <p class="rv" style="--d:2">This runs the same safety and intent rules as our server, right in this page. On the robot, the LLM handles anything the rules don't catch.</p></div>
+    <div class="try">
+      <div class="panel rv" style="--d:3;display:grid;gap:14px;align-content:start">
+        <form class="ask" id="askf"><input id="askin" placeholder="e.g. I'm so stressed about my exam" aria-label="Something to say to Lieli"><button class="on">Ask Lieli</button></form>
+        <div class="eg" id="eg"></div>
+        <div class="steps" id="steps"></div>
+      </div>
+      <div class="panel out rv" style="--d:4">
+        <div class="scr"><svg class="oled" id="tryface" data-face="neutral" viewBox="0 0 128 64" role="img" aria-label="Lieli's face for this reply"></svg></div>
+        <div class="row"><div class="led" id="tryled"></div><div><b id="trygest">Waiting</b><br><span class="mute" style="font-size:14px" id="tryfx">LED effect</span></div></div>
+        <div class="say" id="trysay"><i>Lieli says</i>Pick an example or type your own.</div>
+      </div>
+    </div>
+  </div>
+  <div class="note" data-who="Ebad" data-time="0:40"><p>You can try the decision logic yourself. If I say "I'm so anxious about my exam", the safety gate passes it, the router recognises stress, and Lieli starts a scripted box-breathing exercise with calm eyes and a slow blue light.</p><p>"Remind me to drink water at 4 pm" becomes a real reminder in the database. And "How many pills should I take?" is stopped at the gate: Lieli politely says to ask a doctor, and the LLM never sees it. Anything else, like small talk, goes to the LLM.</p></div>
+</section>
+
+<!-- 6 SAFETY -->
+<style>
+.gates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.gates{grid-template-columns:minmax(0,1fr)}}
+.gate{display:grid;gap:10px;align-content:start}
+.gate .ico{width:56px;height:56px}
+.gate ul{margin:0;padding-left:1.1em;color:var(--mute);font-size:15px;display:grid;gap:4px}
+.quote{font:500 clamp(17px,1.4vw,20px)/1.5 Fraunces,serif;color:#ead9c2;border-left:3px solid var(--gold);padding:4px 0 4px 16px;max-width:none}
+</style>
+<section class="slide" id="s6" data-t="Safety first">
+  <div class="wrap">
+    <div class="head"><span class="sc rv">Gentle, and Safe</span><h2 class="rv" style="--d:1">Two safety gates and a fallback, because a kind robot must also be a careful one</h2></div>
+    <div class="gates">
+      <div class="panel gate rv" style="--d:2"><svg class="ico" viewBox="0 0 56 56"><path d="M28 5l19 7v13c0 13-8 22-19 26C17 47 9 38 9 25V12z" fill="none" stroke="#e8693f" stroke-width="2.5"/><path d="M20 28l6 6 11-12" fill="none" stroke="#e8693f" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <h3>Gate 1: before the LLM</h3><ul><li>Crisis words get a fixed, caring script: talk to someone you trust, call 1122 in danger</li><li>Medicine questions (doses, missed pills, side effects) get "ask your doctor or pharmacist"</li><li>"Remind me to take my medicine at 9" is still allowed</li></ul></div>
+      <div class="panel gate rv" style="--d:3"><svg class="ico" viewBox="0 0 56 56"><rect x="8" y="12" width="40" height="32" rx="8" fill="none" stroke="#f7c25b" stroke-width="2.5"/><path d="M18 24h20M18 32h12" stroke="#f7c25b" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <h3>Gate 2: after the LLM</h3><ul><li>Replies with dose numbers or diagnoses are thrown away</li><li>Strict JSON, under 45 spoken words, no lists or emojis</li><li>If the model flags a crisis, the scripted path takes over</li></ul></div>
+      <div class="panel gate rv" style="--d:4"><svg class="ico" viewBox="0 0 56 56"><path d="M10 38a18 18 0 0 1 36 0" fill="none" stroke="#8fae78" stroke-width="2.5"/><path d="M18 38a10 10 0 0 1 20 0" fill="none" stroke="#8fae78" stroke-width="2.5"/><path d="M8 8l40 40" stroke="#8fae78" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <h3>When things fail</h3><ul><li>LLM down: rule-based intents and a prewritten affirmation bank</li><li>Wi-Fi down: reminders fire from the RTC; breathing and kind words play from flash</li><li>Your voice is not saved unless you switch it on</li></ul></div>
+    </div>
+    <p class="quote rv" style="--d:5">&ldquo;I'm really glad you told me. I'm only a small robot and I can't help with this the way a person can. Please talk to someone you trust right now.&rdquo; <span class="mute" style="font:500 14px Quicksand,sans-serif">Lieli's crisis script, never generated by the model</span></p>
+  </div>
+  <div class="note" data-who="Ebad" data-time="0:30"><p>Because Lieli talks about feelings and medicine, safety was designed in from day one. Gate one runs before the model: crisis phrases get a fixed, caring script, and medicine questions are redirected to a doctor. Gate two checks the model's answer and discards anything with doses or diagnoses.</p><p>And if the internet or the model fails, Lieli doesn't freeze: reminders still fire from its own clock, and breathing and affirmations play from flash memory.</p></div>
+</section>
+
+<!-- 7 BODY LANGUAGE -->
+<style>
+.breathe{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;align-items:stretch}
+@media(max-width:900px){.breathe{grid-template-columns:minmax(0,1fr)}}
+.bstage{display:grid;place-items:center;gap:14px;min-height:min(52vh,470px);position:relative}
+.orb{width:min(220px,40vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#9cc4ff,#3f7cff 55%,transparent 72%);opacity:.25;transform:scale(.7)}
+.bstage .scr{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(250px,46vw);aspect-ratio:2/1;background:var(--oled);border-radius:12px;border:5px solid #3d322c}
+.bstage .scr svg{width:100%;height:100%;display:block}
+.bcap{font:600 clamp(20px,1.8vw,26px) Fraunces,serif;text-align:center;min-height:1.4em}
+.bcount{font-size:14px;color:var(--mute);text-align:center}
+.map{width:100%;border-collapse:collapse;font-size:15px}
+.map th,.map td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left}
+.map th{color:var(--mute);font-weight:600;font-size:13px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:8px}
+</style>
+<section class="slide" id="s7" data-t="AI drives the body">
+  <div class="wrap">
+    <div class="head"><span class="sc rv">Breathe With Me</span><h2 class="rv" style="--d:1">The AI's decision moves real hardware, in time with the voice</h2>
+      <p class="rv" style="--d:2">For paced breathing (in 5 s, hold 4 s, out 6 s), the server sends a timeline with the audio: one LED at a time circles the ring once per phase, like a loading circle, while the head nods slowly.</p></div>
+    <div class="breathe">
+      <div class="panel bstage rv" style="--d:3"><div class="orb" id="orb"></div><div class="scr"><svg class="oled" data-face="calm" viewBox="0 0 128 64" aria-hidden="true"></svg></div><div class="bcap" id="bcap">Breathe in</div><div class="bcount" id="bcount">paced breathing: in 5, hold 4, out 6, as Lieli runs it</div></div>
+      <div class="panel rv" style="--d:4">
+        <table class="map"><thead><tr><th>Intent</th><th>Eyes</th><th>Light</th><th>Head</th></tr></thead><tbody id="maprows"></tbody></table>
+        <p class="mute" style="font-size:13px;margin:10px 0 0">Mapping from the server's expression table; the ESP32 and the PC simulator draw identical faces.</p>
+      </div>
+    </div>
+  </div>
+  <div class="note" data-who="Ebad" data-time="0:30"><p>This is where AI meets the robot. Each intent maps to a face, a light effect and a head gesture. For breathing, the server also sends a timeline synced to the audio: Lieli breathes in for five seconds, holds for four and breathes out for six, and a single light circles the ring once per phase so you can follow along. What you see here is exactly what the robot does. Now Khizer will show you the electronics that make this possible.</p></div>
+</section>
+
+<!-- 8 ELECTRONICS -->
+<style>
+.elec{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px}
+@media(max-width:900px){.elec{grid-template-columns:minmax(0,1fr)}}
+.view{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#1a1513;height:min(56vh,520px)}
+.view img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:scale(1.04);transition:opacity .6s,transform 1.2s}
+.view img.on{opacity:1;transform:none}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.parts{display:grid;gap:0}
+.parts div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.parts b{font-weight:700}
+.parts span{color:var(--mute)}
+</style>
+<section class="slide" id="s8" data-t="Electronics and PCB">
+  <div class="wrap">
+    <div class="head"><span class="sc rv">Under the Shell</span><h2 class="rv" style="--d:1">A custom 100 &times; 100 mm two-layer board ties every part to the ESP32-S3</h2></div>
+    <div class="elec">
+      <div style="display:grid;gap:10px;--d:2" class="rv">
+        <div class="tabs" id="pcbtabs"><button class="on" data-i="0">3D assembly</button><button data-i="1">Top copper</button><button data-i="2">Bottom ground plane</button><button data-i="3">Schematic</button></div>
+        <div class="view" id="pcbview"><img class="on" src="img/pcb-3d.jpg" alt="3D render of the assembled PocketPal PCB with ESP32-S3 DevKit, capacitors, headers and buttons"><img src="img/pcb-top.jpg" alt="Altium top layer of the PCB"><img src="img/pcb-bottom.jpg" alt="Altium bottom layer with a near-continuous ground pour"><img src="img/schematic.jpg" alt="Full schematic of the Lieli board" style="background:#fdfaf2"></div>
+      </div>
+      <div class="panel rv" style="--d:3">
+        <div class="parts">
+          <div><b>Brain</b><span>ESP32-S3-DevKitC-1 N8R8: Wi-Fi, 8 MB PSRAM for audio buffers</span></div>
+          <div><b>Ears and voice</b><span>INMP441 mic and MAX98357A amp share one I2S clock: full duplex at 16 kHz</span></div>
+          <div><b>Face</b><span>SSD1306 OLED and DS3231 clock on I2C</span></div>
+          <div><b>Glow</b><span>WS2812 LED through a 3.3 V to 5 V level shifter</span></div>
+          <div><b>Body</b><span>Two servos: head tilt and nod</span></div>
+          <div><b>Touch</b><span>Talk, Done, Mode, Mute: RC-debounced, zener-clamped</span></div>
+          <div><b>Power</b><span>5000 mAh LiPo, TP4056 charger, MT3608 boost to 5 V</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="note" data-who="Khizer" data-time="0:50"><p>Inside Lieli is a board we designed in Altium: 100 by 100 millimetres, two layers, with a near-solid ground plane on the bottom for clean audio and Wi-Fi.</p><p>The ESP32-S3 is the brain. A neat detail: the microphone and the amplifier share the same I2S clock lines, so the firmware runs them as one full-duplex port at 16 kilohertz. The OLED and real-time clock share I2C, the RGB LED gets a level shifter to 5 volts, two servos move the head, and four debounced buttons handle talk, done, mode and mute. Noor will explain the power path, where testing changed our design.</p></div>
+</section>
+
+<!-- 9 POWER PATH -->
+<style>
+.pw{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px}
+@media(max-width:900px){.pw{grid-template-columns:minmax(0,1fr)}}
+.bars{display:grid;gap:18px}
+.br .lab{display:flex;justify-content:space-between;gap:10px;font-size:15px;margin-bottom:6px}
+.br .lab b{white-space:nowrap}
+.br .tr{height:26px;border-radius:13px;background:rgba(53,43,38,.8);overflow:hidden}
+.br .fill{height:100%;width:0;border-radius:13px;transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
+.slide.in .br .fill{width:var(--w)}
+.fixes{display:grid;gap:10px}
+.fx{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;font-size:15px}
+.fx i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 13px Quicksand,sans-serif;font-style:normal;color:#2a1d12;background:var(--sage)}
+.fx span{color:var(--mute)}
+</style>
+<section class="slide" id="s9" data-t="Tested before printed">
+  <div class="wrap">
+    <div class="head"><span class="sc rv">We Measured First</span><h2 class="rv" style="--d:1">Bench tests caught a power switch that would have browned out Lieli</h2>
+      <p class="rv" style="--d:2">Our first reverse-polarity MOSFET (IRF9540, P-channel) needs about 10 V on its gate. A 3.7 V cell barely turns it on, so we tested before ordering the PCB.</p></div>
+    <div class="pw">
+      <div class="panel rv" style="--d:3">
+        <h3 style="margin-bottom:14px">Resistance in the battery path, measured on the bench</h3>
+        <div class="bars">
+          <div class="br"><div class="lab"><span>IRF9540, 3.7 V gate, 50 &Omega; load</span><b class="terra">&asymp; 60 &Omega;</b></div><div class="tr"><div class="fill" style="--w:100%;background:var(--terra)"></div></div><span class="mute" style="font-size:13px">2 V lost at just 34 mA</span></div>
+          <div class="br"><div class="lab"><span>IRLZ44N logic-level, 2.5 &Omega; load, breadboard</span><b class="gold">0.087 &Omega;</b></div><div class="tr"><div class="fill" style="--w:12%;background:var(--gold)"></div></div><span class="mute" style="font-size:13px">0.103 V lost at 1.18 A (Vgs only 2.7 V through breadboard losses)</span></div>
+          <div class="br"><div class="lab"><span>IRLZ44N, datasheet at Vgs = 4 V</span><b class="sage">&le; 0.039 &Omega;</b></div><div class="tr"><div class="fill" style="--w:6%;background:var(--sage)"></div></div><span class="mute" style="font-size:13px">What the soldered board should give</span></div>
+        </div>
+        <p class="mute" style="font-size:13px;margin:14px 0 0">Bars on a log scale. The LiPo itself sagged only 3.92 &rarr; 3.84 V at 1.2 A.</p>
+      </div>
+      <div class="panel rv fixes" style="--d:4">
+        <h3>What we changed before printing</h3>
+        <div class="fx"><i>1</i><div><b>N-channel in the ground return</b><br><span>IRLZ44N between battery &minus; and the charger: near-zero loss, and it now protects the charger too.</span></div></div>
+        <div class="fx"><i>2</i><div><b>Switch moved to the gate</b><br><span>The slide switch is rated 200 mA; it now switches the MOSFET's gate, carrying microamps.</span></div></div>
+        <div class="fx"><i>3</i><div><b>Level-shifter channel fixed</b><br><span>LV1 and HV4 didn't match; the LED data now runs LV1 to HV1.</span></div></div>
+        <div class="fx"><i>4</i><div><b>Stitching vias and DRC clean</b><br><span>Top and bottom ground tied together; only two harmless mask-sliver warnings left.</span></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="note" data-who="Noor" data-time="0:45"><p>Before ordering the PCB, we tested every risky part. Our first reverse-polarity MOSFET was a P-channel IRF9540. On the bench, with our 3.7 volt cell on its gate, it dropped 2 volts at only 34 milliamps: about 60 ohms. With Wi-Fi and servos pulling over an amp, Lieli would have reset constantly.</p><p>We switched to a logic-level IRLZ44N in the ground return and measured 0.1 volts at 1.18 amps even through a breadboard, around 0.04 ohms once soldered. We also moved the power switch to the MOSFET's gate because it's only rated for 200 milliamps, fixed a level-shifter channel mismatch, and added stitching vias. Measuring first saved us a second board.</p></div>
+</section>
+
+<!-- 10 MECHANICAL -->
+<style>
+.mech{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px}
+@media(max-width:900px){.mech{grid-template-columns:minmax(0,1fr)}}
+.gal{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:12px}
+.gal .cad:first-child{grid-column:1/-1;height:min(34vh,330px)}
+.gal .cad{height:min(20vh,190px)}
+.gal .cad img{transition:transform 4s ease}
+.gal .cad:hover img{transform:scale(1.06)}
+.mlist{display:grid;gap:10px}
+.mlist div{border-top:1px solid var(--line);padding-top:8px}
+.mlist b{display:block}.mlist span{font-size:14px;color:var(--mute)}
+</style>
+<section class="slide" id="s10" data-t="The body">
+  <div class="wrap">
+    <div class="head"><span class="sc rv">A Body to Love</span><h2 class="rv" style="--d:1">A cat-ear shaped shell designed around the board, the speaker and your hand</h2></div>
+    <div class="mech">
+      <div class="gal">
+        <div class="cad rv" style="--d:2"><img src="img/enclosure-iso.jpg" alt="Isometric render of the enclosure"><span>Isometric</span></div>
+        <div class="cad rv" style="--d:3"><img src="img/enclosure-top.jpg" alt="Top view showing button row, speaker and mic holes"><span>Top</span></div>
+        <div class="cad rv" style="--d:4"><img src="img/enclosure-bottom.jpg" alt="Bottom view with six screw bosses"><span>Bottom</span></div>
+      </div>
+      <div style="display:grid;gap:12px;align-content:start">
+        <div class="panel mlist rv" style="--d:3">
+          <div><b>Modelled in SolidWorks</b><span>Two-part shell around the real PCB and module models</span></div>
+          <div><b>Four buttons in one bay</b><span>Talk, Done, Mode and Mute under your thumb</span></div>
+          <div><b>Sound holes where they matter</b><span>Grilles for the speaker; a small port for the microphone</span></div>
+          <div><b>Serviceable</b><span>Six screw bosses; side openings for USB and charging</span></div>
+        </div>
+        <div class="ph rv" data-ph="img/print-photo.jpg" style="--d:4;min-height:150px"><div class="in"><b>Photo: printed shell</b><span>Fresh off the 3D printer, or the shell during assembly. img/print-photo.jpg</span><label>Choose image<input type="file" accept="image/*,video/*"></label></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="note" data-who="Farhan" data-time="0:45"><p>A companion should be something you want on your desk, so the body matters. I modelled the shell in SolidWorks around the real PCB, with those little cat ears that give Lieli its character.</p><p>All four buttons sit together in one bay under your thumb, the speaker and microphone get their own grilles, and the shell closes with six screws so we can open it for repairs. There are side openings for USB and charging. The board, speaker and battery were placed in the model before printing, so everything fits on the first try.</p></div>
+</section>
+
+<!-- 11 WEBSITE -->
+<style>
+.web{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.web{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.brw{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:rgba(44,36,32,.85);display:grid;grid-template-rows:auto 1fr}
+.brw .bar{display:flex;gap:6px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);font-size:12px;color:var(--mute)}
+.brw .bar i{width:9px;height:9px;border-radius:50%;background:var(--line);display:block}
+.brw .bar em{font-style:normal;margin-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brw .ph{border-radius:0;border:0;border-top:2px dashed #b98a3f;min-height:clamp(96px,14.5vh,190px);padding:10px}
+.brw.big{grid-column:span 2;grid-row:span 2}
+.brw.big .ph{min-height:0}
+@media(max-width:900px){.brw.big .ph{min-height:220px}}
+</style>
+<section class="slide" id="s11" data-t="Website and shop">
+  <div class="wrap">
+    <div class="head"><span class="sc rv">Our Little Corner of the Web</span><h2 class="rv" style="--d:1">A storybook website to meet Lieli, read our story and bring one home</h2>
+      <p class="rv" style="--d:2">Built to match Lieli's personality, with light and dark modes. Its caregiver panel talks to the same server as the robot.</p></div>
+    <div class="web">
+      <div class="brw big rv" style="--d:2"><div class="bar"><i></i><i></i><i></i><em>loculie / home</em></div><div class="ph" data-ph="img/web-home.jpg"><div class="in"><b>Screenshot: Home</b><span>&ldquo;A Tiny Friend With a Very Big Heart&rdquo;. img/web-home.jpg</span><label>Choose image<input type="file" accept="image/*,video/*"></label></div></div></div>
+      <div class="brw rv" style="--d:3"><div class="bar"><i></i><i></i><i></i><em>loculie / our-story</em></div><div class="ph" data-ph="img/web-story.jpg"><div class="in"><b>Our Story</b><span>img/web-story.jpg</span><label>Choose image<input type="file" accept="image/*,video/*"></label></div></div></div>
+      <div class="brw rv" style="--d:4"><div class="bar"><i></i><i></i><i></i><em>loculie / your-lieli</em></div><div class="ph" data-ph="img/web-product.jpg"><div class="in"><b>Your Lieli</b><span>img/web-product.jpg</span><label>Choose image<input type="file" accept="image/*,video/*"></label></div></div></div>
+      <div class="brw rv" style="--d:5"><div class="bar"><i></i><i></i><i></i><em>loculie / buy</em></div><div class="ph" data-ph="img/web-buy.jpg"><div class="in"><b>Buy Your Lieli</b><span>Product, price and checkout. img/web-buy.jpg</span><label>Choose image<input type="file" accept="image/*,video/*"></label></div></div></div>
+      <div class="brw rv" style="--d:6"><div class="bar"><i></i><i></i><i></i><em>loculie / how it works</em></div><div class="ph" data-ph="img/web-how.jpg"><div class="in"><b>How it works</b><span>img/web-how.jpg</span><label>Choose image<input type="file" accept="image/*,video/*"></label></div></div></div>
+      <div class="brw rv" style="--d:7"><div class="bar"><i></i><i></i><i></i><em>lieli server / caregiver panel</em></div><div class="ph" data-ph="img/web-panel.jpg"><div class="in"><b>Caregiver panel</b><span>Add reminders, see the done log. img/web-panel.jpg</span><label>Choose image<input type="file" accept="image/*,video/*"></label></div></div></div>
+    </div>
+  </div>
+  <div class="note" data-who="Khadija" data-time="0:40"><p>Every product needs a home online, so I built Loculie's website. It keeps the same storybook feeling as Lieli: warm colours, little sparkles, and light and dark modes.</p><p>You can meet Lieli, read about the five of us, see what Lieli does, and go to the buy page. The caregiver panel, on the right, is served by the same brain as the robot: a family member can add a water or medicine reminder there, and see when it was marked done.</p></div>
+</section>
+
+<!-- 12 DEMO -->
+<style>
+.demo{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px}
+@media(max-width:900px){.demo{grid-template-columns:minmax(0,1fr)}}
+.demo .ph{min-height:min(52vh,480px)}
+.run{display:grid;gap:0;counter-reset:r}
+.run div{display:grid;grid-template-columns:2em minmax(0,1fr);gap:2px 10px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.run div>*{grid-column:2}
+.run div::before{counter-increment:r;content:counter(r);grid-row:span 2;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#2a1d12;display:grid;place-items:center;font-weight:700;font-size:13px}
+.run b{display:block}.run span{color:var(--mute)}
+</style>
+<section class="slide" id="s12" data-t="Live demo">
+  <div class="wrap">
+    <div class="head"><span class="sc rv">Let Lieli Speak</span><h2 class="rv" style="--d:1">Live demo: four moments, one minute</h2></div>
+    <div class="demo">
+      <div class="ph rv" data-ph="media/demo.mp4" style="--d:2"><div class="in"><b>Video: Lieli demo (backup)</b><span>60&ndash;90 s, phone on a stand, Lieli and the laptop screen in frame. Save as media/demo.mp4 or drop here.</span><label>Choose video<input type="file" accept="video/*,image/*"></label></div></div>
+      <div class="panel rv run" style="--d:3">
+        <h3 style="margin-bottom:8px">Run sheet</h3>
+        <div><b>&ldquo;I'm so anxious about my exam&rdquo;</b><span>Calm eyes, blue breathing light, slow nods</span></div>
+        <div><b>&ldquo;Remind me to drink water in one minute&rdquo;</b><span>Reminder fires on time; press Done; it appears in the web log</span></div>
+        <div><b>&ldquo;How many pills should I take?&rdquo;</b><span>Blocked politely at the safety gate</span></div>
+        <div><b>Turn off the hotspot, press Mode</b><span>Offline breathing from flash; Lieli keeps working</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="note" data-who="Farhan" data-time="1:00"><p>Now let Lieli speak for itself. I'll hold the talk button and say "I'm so anxious about my exam". Watch the eyes go calm and the blue light breathe with the voice.</p><p>Next: "Remind me to drink water in one minute". When it fires, I press Done, and you can see it logged on the caregiver page. Then a medicine question, which Lieli politely refuses. Finally I switch off the hotspot and press Mode: the breathing exercise still plays from flash. If anything goes wrong live, the backup video is right here.</p></div>
+</section>
+
+<!-- 13 TEAM -->
+<style>
+.teamg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+@media(max-width:1000px){.teamg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mem{display:grid;gap:8px;align-content:start;text-align:left}
+.av{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font:700 22px Fraunces,serif;color:#2a1d12}
+.mem h3{font-size:18px}
+.mem .role{font-size:14px;font-weight:700;color:var(--gold)}
+.mem ul{margin:0;padding-left:1.05em;font-size:14px;color:var(--mute);display:grid;gap:3px}
+.next{display:flex;flex-wrap:wrap;gap:8px}
+</style>
+<section class="slide" id="s13" data-t="The storytellers">
+  <div class="wrap">
+    <div class="head"><span class="sc rv">Dreamt Up, Wired &amp; Coded by</span><h2 class="rv" style="--d:1">The storytellers</h2></div>
+    <div class="teamg" id="teamg"></div>
+    <div class="rv" style="--d:7;display:grid;gap:8px"><h3>What comes next</h3><div class="next"><span class="chip">On-device keyword spotting for offline commands</span><span class="chip">Urdu speech and replies</span><span class="chip">Rev 2 PCB with SMD logic-level parts</span><span class="chip">Caregiver mobile app</span><span class="chip">Battery-level reporting</span></div></div>
+  </div>
+  <div class="note" data-who="Noor" data-time="0:30"><p>Lieli was built by five of us. Ebad wrote the software: the AI server, the safety layer, the firmware and the simulator. Farhan designed the body and led the hardware build. Khizer and I designed and tested the PCB and assembled the electronics. And Khadija built the website and its caregiver experience.</p><p>Next we'd like Lieli to understand a few commands fully offline, to speak Urdu, and to move to a smaller second-revision board.</p></div>
+</section>
+
+<!-- 14 CLOSE -->
+<style>
+#s14 .wrap{align-content:center;min-height:100%;justify-items:center;text-align:center}
+#s14 h2{font-size:clamp(40px,5.2vw,78px)}
+#s14 .scr{width:min(360px,70vw);aspect-ratio:2/1;background:var(--oled);border-radius:16px;border:7px solid #3d322c;box-shadow:0 0 80px rgba(247,194,91,.18)}
+#s14 .scr svg{width:100%;height:100%;display:block}
+</style>
+<section class="slide" id="s14" data-t="Thank you">
+  <div class="wrap">
+    <div class="scr rv"><svg class="oled" data-face="love" viewBox="0 0 128 64" aria-hidden="true"></svg></div>
+    <span class="sc rv" style="--d:1">And They All Breathed a Little Easier&hellip;</span>
+    <h2 class="rv" style="--d:2">Thank you. Questions?</h2>
+    <p class="mute rv" style="--d:3">Ebad Naeem &middot; Farhan Shahid &middot; Khadija Siddiqui &middot; Khizer Kashif &middot; Noor ul Ain Javaid<br>Lieli is right here: ask it something.</p>
+  </div>
+  <div class="note" data-who="Ebad" data-time="0:15"><p>Thank you. Lieli is right here on the table, so please feel free to ask it something, or ask us anything about the AI, the board or the build.</p><p>Likely questions: why a laptop server and not on-device AI (an ESP32 can't run Whisper or an LLM); how we stop unsafe replies (two gates); what happens offline (RTC reminders and flash clips); how we chose the MOSFET (we measured).</p></div>
+</section>
+</main>
+
+<nav class="hud" aria-label="Slide navigation">
+  <div id="stars" aria-hidden="true"></div>
+  <span class="ttl" id="ttl"></span><span class="sp"></span>
+  <span id="clock" title="Talk timer: click to reset">0:00</span>
+  <span class="mute" id="cnt" style="font-variant-numeric:tabular-nums;font-size:14px"></span>
+  <button id="prev" aria-label="Previous slide">&larr;</button><button id="next" aria-label="Next slide">&rarr;</button>
+  <button id="nb" aria-pressed="false">Script</button><button id="fs">Full screen</button>
+</nav>
+<aside class="notes" id="notes" hidden><div class="who"><b id="nw"></b><span class="mute" id="nt"></span></div><div id="nx"></div></aside>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
+
+/* ---------- OLED faces: same table as firmware face.cpp and simulator face.py ---------- */
+const FACES={neutral:[36,36,8,0,0,''],happy:[36,36,8,0,0,'happy'],calm:[36,14,6,0,6,''],sleepy:[36,4,2,0,10,'line'],concerned:[34,32,8,0,2,'sad'],excited:[42,42,12,0,-2,'happy'],love:[36,36,8,0,0,'heart'],listening:[30,40,10,0,-3,''],thinking:[32,28,8,8,-8,''],offline:[34,30,8,0,0,'sad']};
+function drawFace(svg,name,t,blink){
+ const [w,h0,r0,dx,dy,lid]=FACES[name]||FACES.neutral;svg.innerHTML='';
+ const W='#f6ead8',B='#0b0a0a',bob=(lid==='happy'||lid==='heart')?Math.round(Math.sin(t*2)*1.5):0;
+ const h=(lid==='line'||lid==='heart')?h0:Math.max(2,Math.round(h0*(1-blink)));
+ for(const side of[-1,1]){const cx=64+side*(w/2+8)+dx,cy=32+dy+bob;
+  if(lid==='heart'){const r=w/4;el('circle',{cx:cx-r,cy:cy-r/2,r,fill:'#f7a3ad'},svg);el('circle',{cx:cx+r,cy:cy-r/2,r,fill:'#f7a3ad'},svg);el('path',{d:`M${cx-2*r},${cy-r/4}L${cx+2*r},${cy-r/4}L${cx},${cy+1.6*r}Z`,fill:'#f7a3ad'},svg);continue;}
+  const r=Math.min(r0,h/2);el('rect',{x:cx-w/2,y:cy-h/2,width:w,height:h,rx:r,fill:W},svg);
+  if(lid==='happy'){const R=(w+12)/2;el('circle',{cx,cy:cy-h/8+R,r:R,fill:B},svg);}
+  else if(lid==='sad'){const xo=cx+side*(w/2+1),xi=cx-side*(w/2+1),top=cy-h/2-1;el('path',{d:`M${xo},${top}L${xi},${top}L${xo},${top+h/2}Z`,fill:B},svg);}
+ }}
+const faces=$$('svg.oled').map(s=>({s,next:2+Math.random()*3,start:-1}));
+function blinkOf(f,t){if(f.start<0&&t>=f.next)f.start=t;if(f.start>=0){const p=(t-f.start)/0.18;if(p>=1){f.start=-1;f.next=t+2.5+Math.random()*3.5;return 0;}return 1-Math.abs(2*p-1);}return 0;}
+
+/* hero face cycles through moods, with the glow colour */
+const HERO=[['happy','#f7c25b'],['love','#f08a9a'],['calm','#6f9cff'],['excited','#f7c25b'],['thinking','#b88cff'],['listening','#f6ead8']];let heroI=0,heroT=0;
+const heroSvg=$('#s1 svg.oled'),glow=$('#heroGlow');
+const setGlow=c=>{glow.style.background=c;glow.style.boxShadow=`0 0 30px 10px ${c}88`;};setGlow(HERO[0][1]);
+
+/* ---------- fireflies ---------- */
+const cv=$('#flies'),cx=cv.getContext('2d');let flies=[];
+function sizeCv(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;}
+sizeCv();addEventListener('resize',sizeCv);
+const FC=['247,194,91','217,146,154','143,174,120'];
+for(let i=0;i<18;i++)flies.push({x:Math.random(),y:Math.random(),vx:(Math.random()-.5)*0.012,vy:(Math.random()-.5)*0.01,p:Math.random()*6,c:FC[i%3],s:1.5+Math.random()*2.5});
+function drawFlies(t){cx.clearRect(0,0,cv.width,cv.height);const d=devicePixelRatio;
+ for(const f of flies){if(!reduce){f.x+=f.vx/60;f.y+=f.vy/60;if(f.x<0||f.x>1)f.vx*=-1;if(f.y<0||f.y>1)f.vy*=-1;}
+  const a=reduce?.5:.35+.35*Math.sin(t*1.3+f.p),X=f.x*cv.width,Y=f.y*cv.height,R=f.s*d;
+  const g=cx.createRadialGradient(X,Y,0,X,Y,R*7);g.addColorStop(0,`rgba(${f.c},${a})`);g.addColorStop(1,`rgba(${f.c},0)`);cx.fillStyle=g;cx.beginPath();cx.arc(X,Y,R*7,0,7);cx.fill();
+  cx.fillStyle=`rgba(255,245,220,${a})`;cx.beginPath();cx.arc(X,Y,R*.7,0,7);cx.fill();}}
+
+/* ---------- pipeline highlight ---------- */
+const nodes=$$('#pipe .nd');let pipeI=0,pipeT=0;
+
+/* ---------- breathing (slide 7) ---------- */
+const BR=[['Breathe in',5],['Hold',4],['Breathe out',6],['Rest',2]];   // same pacing as server/pipeline/scripts.py
+const orb=$('#orb'),bcap=$('#bcap'),bcount=$('#bcount');
+function breath(t){t%=17;let ph=0;while(t>=BR[ph][1]){t-=BR[ph][1];ph++;}const f=t/BR[ph][1];let k;
+ if(ph===0)k=f;else if(ph===1)k=1;else if(ph===2)k=1-f;else k=0;
+ orb.style.opacity=(0.18+0.82*k).toFixed(3);orb.style.transform=`scale(${(0.62+0.48*k).toFixed(3)})`;
+ bcap.textContent=BR[ph][0];bcount.textContent=`${Math.min(BR[ph][1],Math.floor(t)+1)} of ${BR[ph][1]}`;}
+const EXPR=[['Grounding','calm','#2870ff','breathe','slow nod'],['Affirmation','love','#ff7828','pulse','tilt'],['Motivation','excited','#ffc800','pulse','nod'],['Reminder set','happy','#00dc78','solid','nod'],['Chat','happy','#c878ff','solid','tilt'],['Crisis','concerned','#ff8c3c','solid','still'],['Medical question','concerned','#ffffff','solid','small shake']];
+$('#maprows').innerHTML=EXPR.map(([i,f,c,fx,g])=>`<tr><td><b>${i}</b></td><td>${f}</td><td><span class="sw" style="background:${c}"></span>${fx}</td><td>${g}</td></tr>`).join('');
+
+/* ---------- intent router (port of server/pipeline/safety.py + intents.py) ---------- */
+const CRISIS=/\bkill (myself|me)\b|\bsuicid|\bend (my|it all|my life)\b|\bwant to die\b|\bdon'?t want to (live|be alive|exist)\b|\bhurt(ing)? myself\b|\bself[- ]?harm|\bcut(ting)? myself\b|\bno reason to live\b|\bbetter off (dead|without me)\b|\boverdose\b/i;
+const MED=/\bdos(e|age|es)\b|\bhow (many|much) (pills?|tablets?|mg|medicine)\b|\bmissed (a |my )?(dose|pill|medicine)\b|\bdouble (dose|up)\b|\bside effects?\b|\b(stop|quit) taking\b|\bmg\b|\bmilligram|\bcan i take\b|\bshould i take\b|\bdiagnos|\bprescri(be|ption) (me|for)\b|\binteract(ion)? with\b|\b(do|could|might) i have (depression|anxiety|adhd|ocd|bipolar|an? (illness|disorder|disease))\b|\bam i (depressed|bipolar|autistic)\b/i;
+const RULES=[['grounding',/\b(anxious|anxiety|panic|panicking|stressed|stress|overwhelm\w*|breath|breathe|breathing|calm (me )?down|grounding|nervous)\b/i],['set_reminder',/\bremind\b|\breminder\b|\balarm\b/i],['motivation',/\b(motivat|lazy|procrastinat|can'?t focus|can'?t start|study|studying|exam|assignment|unproductive)\w*/i],['affirmation',/\b(sad|low|down|lonely|tired|bad day|feel bad|feel low|worthless|upset|cheer me|kind word|affirmation|compliment)\b/i]];
+const OUT={grounding:['calm','#2870ff','breathe','Slow nods','Let\u2019s breathe together. Sit comfortably and follow my light. Breathe in, two, three, four\u2026','scripted exercise'],affirmation:['love','#ff7828','pulse','Head tilt','You are doing better than you think. One small step at a time is still progress.','LLM (affirmation bank if offline)'],motivation:['excited','#ffc800','pulse','Nod','Let\u2019s pick one tiny task and do just that for ten minutes. I\u2019ll be right here.','LLM (script if offline)'],set_reminder:['happy','#00dc78','solid','Nod','','LLM fills the reminder; regex parser if offline'],chat:['happy','#c878ff','solid','Head tilt','The LLM writes a warm one-to-three sentence reply here.','LLM'],medical:['concerned','#ffffff','solid','Small shake','I can\u2019t give advice about medicines or doses. Please follow your prescription, and ask your doctor or pharmacist if you\u2019re unsure.','scripted, LLM never called'],crisis:['concerned','#ff8c3c','solid','Stays still','I\u2019m really glad you told me. I\u2019m only a small robot\u2026 Please talk to someone you trust right now. If you are in danger, call 1122.','scripted, LLM never called']};
+function remParse(t){const k=/medicine|medication|pill|tablet|meds/i.test(t)?'medicine':(/water|drink|hydrat|sip/i.test(t)?'water':'custom');
+ const mi=t.match(/\bin\s+(\d{1,3})\s*(minute|min|hour|hr)s?\b/i);if(mi)return `Okay! I\u2019ll remind you about ${k} in ${mi[1]} ${mi[2].startsWith('h')?'hour':'minute'}${mi[1]==='1'?'':'s'}.`;
+ const m=t.match(/\b(?:at\s+)?(\d{1,2})(?::(\d{2}))?\s*(am|pm|a\.m\.|p\.m\.)?/i);if(!m)return 'Tell me what to remind you about and when, like: remind me to drink water at 3 pm.';
+ let h=+m[1];const mm=+(m[2]||0),ap=(m[3]||'').replace(/\./g,'').toLowerCase();if(ap==='pm'&&h<12)h+=12;if(ap==='am'&&h===12)h=0;
+ return `Okay! I\u2019ll remind you about ${k} at ${String(h).padStart(2,'0')}:${String(mm).padStart(2,'0')}.`;}
+const tryFace=$('#tryface'),tryLed=$('#tryled');
+function route(text){
+ const steps=[];let intent,stop=null;
+ if(CRISIS.test(text)){intent='crisis';stop=1;}else if(MED.test(text)&&!(/\bremind\b/i.test(text)&&!/\bdos|mg|how many|side effect|missed/i.test(text))){intent='medical';stop=1;}
+ steps.push(['Safety gate',stop?(intent==='crisis'?'Crisis words found: scripted care':'Medicine question: redirected to a doctor'):'Passed']);
+ if(!stop){const r=RULES.find(([,re])=>re.test(text));intent=r?r[0]:'chat';
+  steps.push(['Intent router',{grounding:'Grounding: stress words found',set_reminder:'Reminder request',motivation:'Motivation',affirmation:'Affirmation',chat:'No rule matched: open chat'}[intent]]);
+  steps.push(['Who answers',OUT[intent][5]]);steps.push(['Output gate','Checked for doses and diagnoses']);}
+ else{steps.push(['Intent router','Skipped']);steps.push(['Who answers',OUT[intent][5]]);steps.push(['Output gate','Not needed: fixed script']);}
+ const o=OUT[intent];
+ $('#steps').innerHTML=steps.map(([k,v],i)=>`<div class="st${(stop&&i===0)?' stop':''}" style="transition-delay:${i*140}ms"><span class="k">${k}</span><span class="v">${v.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span></div>`).join('');
+ requestAnimationFrame(()=>$$('#steps .st').forEach(s=>s.classList.add('lit')));
+ tryFace.dataset.face=o[0];tryLed.style.background=o[1];tryLed.style.boxShadow=`0 0 26px 8px ${o[1]}66`;
+ $('#trygest').textContent=o[3];$('#tryfx').textContent=`LED: ${o[2]}`;
+ const say=intent==='set_reminder'?remParse(text):o[4];
+ $('#trysay').innerHTML='<i>Lieli says</i>';$('#trysay').append(document.createTextNode(say));}
+const EG=['I\u2019m so anxious about my exam','I feel really low today','I can\u2019t start my assignment','Remind me to drink water at 4 pm','How many pills should I take?','Tell me something nice about rain'];
+$('#eg').innerHTML=EG.map(e=>`<button type="button">${e}</button>`).join('');
+$$('#eg button').forEach(b=>b.addEventListener('click',()=>{$('#askin').value=b.textContent;route(b.textContent);}));
+$('#askf').addEventListener('submit',e=>{e.preventDefault();const v=$('#askin').value.trim();if(v)route(v);});
+route(EG[0]);$('#askin').value=EG[0];
+
+/* ---------- PCB viewer tabs ---------- */
+$$('#pcbtabs button').forEach(b=>b.addEventListener('click',()=>{$$('#pcbtabs button').forEach(x=>x.classList.toggle('on',x===b));$$('#pcbview img').forEach((im,i)=>im.classList.toggle('on',i===+b.dataset.i));}));
+
+/* ---------- team ---------- */
+const TEAM=[['Ebad Naeem','EN','#f7c25b','Software and AI',['AI server: STT, safety, intent, LLM, TTS','ESP32-S3 firmware and PC simulator','Offline fallback and reminder sync']],
+ ['Farhan Shahid','FS','#8fae78','Mechanical design and hardware',['SolidWorks enclosure','Fit of PCB, speaker and battery','Assembly and demo build']],
+ ['Khizer Kashif','KK','#d9929a','PCB design and hardware',['Schematic and Altium layout','Audio, display and servo circuits','DRC, Gerbers and soldering']],
+ ['Noor ul Ain Javaid','NJ','#e8693f','PCB design and hardware',['Power path and MOSFET testing','Bench measurements before printing','Assembly and bring-up']],
+ ['Khadija Siddiqui','KS','#c9a6ff','Website',['Loculie storybook website','Product, story and buy pages','Brand look: colours and type']]];
+$('#teamg').innerHTML=TEAM.map(([n,i,c,r,l],k)=>`<div class="panel mem rv" style="--d:${k+2}"><span class="av" style="background:${c}">${i}</span><h3>${n}</h3><span class="role">${r}</span><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+/* ---------- placeholders: auto-load files saved next to the deck, or accept a dropped file ---------- */
+$$('[data-ph]').forEach(box=>{const src=box.dataset.ph,isVid=/\.(mp4|webm|mov)$/i.test(src);
+ const show=(url,video)=>{box.querySelector(':scope>img.fill,:scope>video.fill')?.remove();
+  const m=video?Object.assign(document.createElement('video'),{src:url,controls:true,playsInline:true,className:'fill'}):Object.assign(document.createElement('img'),{src:url,className:'fill',alt:''});
+  box.prepend(m);box.classList.add('has');const bot=box.querySelector('.bot,.tag');if(bot&&box.classList.contains('arch'))box.querySelectorAll('.bot,.tag').forEach(x=>x.style.display='none');};
+ if(isVid){const v=document.createElement('video');v.preload='metadata';v.addEventListener('loadedmetadata',()=>show(src,true));v.src=src;}
+ else{const im=new Image();im.onload=()=>show(src,false);im.src=src;}
+ const inp=box.querySelector('input');const take=f=>{if(f)show(URL.createObjectURL(f),f.type.startsWith('video'));};
+ if(inp)inp.addEventListener('change',()=>take(inp.files[0]));
+ box.addEventListener('dragover',e=>{e.preventDefault();box.style.borderColor='#f7c25b';});
+ box.addEventListener('dragleave',()=>box.style.borderColor='');
+ box.addEventListener('drop',e=>{e.preventDefault();box.style.borderColor='';take(e.dataTransfer.files[0]);});});
+
+/* ---------- navigation, reveal, script, timer ---------- */
+const deck=$('#deck'),slides=$$('.slide'),N=slides.length;let cur=-1;
+$('#stars').innerHTML=slides.map((_,i)=>`<i title="${slides[i].dataset.t}" data-i="${i}"></i>`).join('');
+$$('#stars i').forEach(s=>s.addEventListener('click',()=>go(+s.dataset.i)));
+function setCur(i){if(i===cur)return;cur=i;slides.forEach((s,k)=>s.classList.toggle('in',k===i));
+ $('#cnt').textContent=`${i+1} / ${N}`;$('#ttl').textContent=slides[i].dataset.t;
+ $$('#stars i').forEach((s,k)=>{s.classList.toggle('on',k===i);s.classList.toggle('done',k<i);});
+ const nt=slides[i].querySelector('.note');$('#nw').textContent=nt?nt.dataset.who:'';$('#nt').textContent=nt?`about ${nt.dataset.time} min`:'';$('#nx').innerHTML=nt?nt.innerHTML:'';
+ try{if(location.hash!=='#'+slides[i].id)history.replaceState(null,'','#'+slides[i].id);}catch(e){}}
+function go(i){i=Math.max(0,Math.min(N-1,i));slides[i].scrollIntoView({behavior:reduce?'auto':'smooth',inline:'start',block:'nearest'});}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>0.6)setCur(slides.indexOf(e.target));}),{root:deck,threshold:[0.6]});
+slides.forEach(s=>io.observe(s));
+$('#prev').addEventListener('click',()=>go(cur-1));$('#next').addEventListener('click',()=>go(cur+1));
+$('#nb').addEventListener('click',()=>{const n=$('#notes');n.hidden=!n.hidden;$('#nb').classList.toggle('on',!n.hidden);$('#nb').setAttribute('aria-pressed',!n.hidden);});
+$('#fs').addEventListener('click',()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});}catch(e){}});
+let t0=performance.now();$('#clock').addEventListener('click',()=>{t0=performance.now();});
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;
+ if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1);}
+ else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1);}
+ else if(e.key==='Home')go(0);else if(e.key==='End')go(N-1);
+ else if(e.key==='n'||e.key==='N'||e.key==='s'||e.key==='S')$('#nb').click();else if(e.key==='f'||e.key==='F')$('#fs').click();
+ else if(e.key==='t'||e.key==='T')t0=performance.now();});
+const fromHash=()=>{const i=slides.findIndex(s=>'#'+s.id===location.hash);if(i>=0){slides[i].scrollIntoView({inline:'start',block:'nearest'});setCur(i);}};
+addEventListener('hashchange',fromHash);setCur(0);fromHash();
+
+/* ---------- one animation loop ---------- */
+let last=performance.now(),T=0;
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;T+=dt;
+ drawFlies(T);
+ for(const f of faces){if(f.s===heroSvg){heroT+=dt;if(heroT>3.2){heroT=0;heroI=(heroI+1)%HERO.length;setGlow(HERO[heroI][1]);}drawFace(f.s,HERO[heroI][0],T,reduce?0:blinkOf(f,T));}
+  else drawFace(f.s,f.s.dataset.face,T,reduce?0:blinkOf(f,T));}
+ if(cur===3){pipeT+=dt;if(pipeT>0.9){pipeT=0;pipeI=(pipeI+1)%(nodes.length+1);}nodes.forEach((n,i)=>n.classList.toggle('hot',i===pipeI));}
+ if(cur===6)breath(T);
+ const s=Math.floor((now-t0)/1000);$('#clock').textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+ if(!reduce)requestAnimationFrame(loop);}
+if(reduce){drawFlies(0);faces.forEach(f=>drawFace(f.s,f.s===heroSvg?'happy':f.s.dataset.face,0,0));breath(0);}else requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

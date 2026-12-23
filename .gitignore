@@ -1,0 +1,35 @@
+# secrets
+.env
+server/.env
+firmware/src/secrets.h
+# large or generated files
+server/voices/
+*.onnx
+*.onnx.json
+*.db
+server/audio_cache/
+server/samples/
+server/speaker_samples/
+server/tts_test.wav
+eval_results.csv
+kws_dataset/
+recordings/
+firmware/.pio/
+firmware/data/clips/*.pcm
+firmware/data/clips/*.json
+# python / editors
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+firmware/arduino/Lieli/secrets.h
+firmware/platformio/src/secrets.h
+firmware/platformio/.pio/
+firmware/*/data/clips/*.pcm
+firmware/*/data/clips/*.json
+firmware/arduino/Lieli/data/clips/*.pcm

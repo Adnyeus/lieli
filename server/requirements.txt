@@ -1,0 +1,10 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic>=2
+numpy
+scipy
+openai>=1.40          # client for any OpenAI-compatible API (Gemini, Groq, OpenAI, Ollama)
+faster-whisper>=1.0   # local speech-to-text (CPU is fine)
+piper-tts>=1.3        # local neural text-to-speech
+pytest
+httpx

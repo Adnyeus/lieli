@@ -1,0 +1,13 @@
+Output: NC Drill Files
+Type  : NC Drill
+From  : Project [PocketPal_PCB.PrjPcb]
+   Generated File[PocketPal_PCB-Plated.TXT]
+   Generated File[PocketPal_PCB-NonPlated.TXT]
+   Generated File[PocketPal_PCB.LDP]
+   Generated File[PocketPal_PCB.DRR]
+
+
+Files Generated   : 4
+Documents Printed : 0
+
+Finished Output Generation At 3:48:15 PM On 12/17/2026

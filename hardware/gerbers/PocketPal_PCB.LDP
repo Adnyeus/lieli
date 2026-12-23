@@ -1,0 +1,3 @@
+Layer Pairs Export File for PCB: D:\Study\Semester 7\EC-212 Artificial Intelligence\Project\PCB\PocketPal_PCB\PocketPal_PCB.PcbDoc
+LayersSetName=Top_Bot_Plated_Thru_Holes|DrillFile=pocketpal_pcb-plated.txt|DrillLayers=gtl,gbl
+LayersSetName=Top_Bot_NonPlated_Thru_Holes|DrillFile=pocketpal_pcb-nonplated.txt|DrillLayers=gtl,gbl

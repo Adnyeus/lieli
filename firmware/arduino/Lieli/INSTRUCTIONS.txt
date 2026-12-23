@@ -1,0 +1,39 @@
+LIELI FIRMWARE - ARDUINO IDE
+============================
+
+1. BOARD PACKAGE
+   File > Preferences > Additional boards manager URLs:
+     https://espressif.github.io/arduino-esp32/package_esp32_index.json
+   Tools > Board > Boards Manager: install "esp32 by Espressif Systems", version 3.0 or newer.
+
+2. LIBRARIES (Sketch > Include Library > Manage Libraries)
+     Adafruit SSD1306        (accept "install all" so Adafruit GFX and BusIO come too)
+     Adafruit NeoPixel
+     ESP32Servo              (version 3.x)
+     RTClib                  (by Adafruit)
+     ArduinoJson             (by Benoit Blanchon, version 7.x)
+
+3. TOOLS MENU (board = ESP32S3 Dev Module)
+     USB CDC On Boot:   Disabled      (cable in the "UART"/"COM" port)
+                        Enabled       (only if you use the "USB" port)
+     Flash Size:        8MB (64Mb)
+     PSRAM:             OPI PSRAM     (required - audio buffers live in PSRAM)
+     Partition Scheme:  the partitions.csv in this folder is picked up automatically
+                        (3 MB app + 4.9 MB LittleFS). If your IDE shows a "Custom" option, choose it.
+     Upload Speed:      921600 (drop to 460800 if uploads fail)
+     Port:              the board's COM port
+
+4. WI-FI AND SERVER
+   Copy secrets.example.h to secrets.h (same folder), fill in the hotspot name, password
+   and http://<laptop-ip>:8000. Re-open the sketch so the new tab appears.
+
+5. OFFLINE CLIPS (LittleFS)
+   a) In the server folder: python tools/make_fallback_audio.py
+   b) Copy everything from pocketpal/firmware/data/clips/ into PocketPal/data/clips/
+   c) Install the "arduino-littlefs-upload" plugin (github.com/earlephilhower/arduino-littlefs-upload):
+      put the .vsix in  C:\Users\<you>\.arduinoIDE\plugins\  and restart the IDE.
+   d) Close the Serial Monitor, then Ctrl+Shift+P > "Upload LittleFS to Pico/ESP8266/ESP32".
+
+6. UPLOAD
+   Click Upload. If it sticks at "Connecting...": hold BOOT, tap RST, release BOOT.
+   Open Serial Monitor at 115200 baud. You should see "=== PocketPal ===".
