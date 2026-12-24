@@ -1,0 +1,147 @@
+LIELI PRODUCT ANIMATION - Blender 5.3 + EEVEE
+=============================================
+Length 49.8 s (1195 frames), 1920x1080, 24 fps. Voiceover already timed to the picture.
+
+WHAT'S IN THIS FOLDER
+  lieli_animation.py    builds the whole scene (model, studio, cameras, labels, animation, sound)
+  loculie_logo.png      logo for the intro and outro
+  logo_strokes.json     the logo's outlines (made from LoculieB.svg) - the logo sketches itself on with these
+  voiceover_timed.wav   your ElevenLabs read (Haddon), cut at each pause and re-spaced so every line
+                        starts on its shot. Use this file, not the original mp3.
+  preview_frames.jpg    test frames showing the labels at their new times
+  README.txt            this file
+
+You add:
+  assembley_final.glb   Farhan's file, exactly as he sent it (keep this exact name)
+  music.mp3             background music (see PART 3 for what to pick). Optional, but recommended.
+
+
+PART 1 - SET UP AND BUILD THE SCENE
+-----------------------------------
+1. Make one folder, e.g. C:\Lieli_Animation, and put ALL the files above in it (plus the .glb and music.mp3).
+   Name the music file exactly  music.mp3  (if it is a .wav, either rename the setting MUSIC in the script
+   or convert it; Blender reads .wav and .mp3 both).
+2. Open Blender 5.3 > File > New > General.
+3. File > Save As > save it as  lieli.blend  INSIDE that folder. (The script looks for its files next to
+   the .blend, so this step matters.)
+4. Click the "Scripting" tab at the top > Text > Open > choose lieli_animation.py > press the Run Script
+   button (the triangle "play" icon). Wait 10-30 s.
+5. Check it worked: Window > Toggle System Console shows
+       Added voiceover: ...
+       Added music: ...
+       Lieli scene ready: 1195 frames at 24 fps, 1920x1080
+   If it says "Music not found", the file name or folder is wrong.
+6. Save (Ctrl+S).
+
+Preview: go to the Layout tab, hover over the 3D view, press Numpad 0 (camera view), set shading to
+Material Preview, press Space. You will hear the voice and music. The labels do NOT show in the viewport
+(they live in a separate scene, "Lieli_Text", so they stay sharp); they appear in the render.
+
+
+PART 2 - RENDER THE FRAMES
+--------------------------
+Before you start:
+  - Plug in the charger; Windows Settings > System > Power > Best performance.
+  - Windows Settings > System > Display > Graphics > add blender.exe > High performance (NVIDIA).
+  - Close Chrome and other GPU-heavy apps (the T1200 has only 4 GB).
+
+1. Render > Render Animation (Ctrl+F12).
+2. Frames are saved as PNG images in a "render" folder next to lieli.blend (frame_0001.png ... frame_1195.png).
+   Expected time: about 4-8 s per frame -> roughly 1.3 to 2.7 hours.
+3. If Blender crashes or you stop it: reopen lieli.blend, open the Output Properties tab (printer icon),
+   untick "Overwrite" (under Output), then Ctrl+F12 again. It skips frames that already exist.
+   DO NOT re-run the script for this, just render again.
+Want a quick test first? In the script set  DRAFT = True , run it, render only a short range
+(Output Properties > Frame Start/End, e.g. 150-400), check, then set DRAFT = False and re-run.
+
+
+PART 3 - CHOOSING THE MUSIC
+---------------------------
+What fits Lieli: calm, warm and hopeful, soft piano or gentle ambient/lo-fi, slow tempo (about 70-95 BPM),
+NO vocals (they would fight the narrator), at least 50 seconds long, no big drops or loud drums.
+Good search words: "calm piano", "soft ambient", "gentle corporate", "warm inspiring", "lofi chill",
+"cinematic soft", "technology calm".
+
+Where to get it free and legally (check the licence line on the track page every time):
+  - Pixabay Music  (pixabay.com/music)  - free, normally no credit required. Easiest option.
+        Search "calm piano" > use filters: Mood = Relaxing / Hopeful, Duration > 1:00 > Download (mp3).
+  - YouTube Audio Library (YouTube Studio > Audio Library) - free; some tracks require a credit line,
+    shown next to the track. Filter Mood: Calm / Inspirational, Instrument: Piano.
+  - Uppbeat (uppbeat.io) - free account, gives you a credit line to paste in the video description.
+Avoid: commercial songs, anything from Spotify/YouTube videos, and "no copyright music" re-uploads
+(often not actually licensed).
+
+Tip: listen with the narrator - open voiceover_timed.wav and the track side by side; pick one whose
+quietest section is at the start and that has a gentle lift you can let play under the colour montage
+(37-43 s, where nobody speaks).
+
+Write down the track name, artist and site, and add it to your credits together with "Voice: ElevenLabs".
+
+
+PART 4 - ADDING THE MUSIC
+-------------------------
+Option A (automatic, recommended):
+  1. Put the track in the folder as  music.mp3 .
+  2. Run the script again (Scripting tab > Run Script). It rebuilds the scene and puts the music on
+     channel 2 under the voice, already mixed:
+        - fades in over the first 1.2 s
+        - sits at -20 dB under the narrator
+        - rises to -12 dB during the colour montage (no narration)
+        - drops back for "Lieli." and fades out over the last 3 s
+     It also trims the music to the film length.
+  3. Too loud/quiet? Change MUSIC_DB (under the voice) or MUSIC_GAP_DB (montage) at the top of the
+     script, e.g. -23 for quieter, -17 for louder, and run the script again.
+  You can add the music before or after rendering the frames - sound is not part of the PNG frames,
+  so changing music never needs a re-render.
+
+Option B (by hand, if you prefer to edit it yourself):
+  1. Switch an editor to the Video Sequencer (or use the Video Editing workspace) in lieli.blend.
+  2. Add > Sound > choose your track. Put it on channel 2, starting at frame 1.
+  3. Select it > Sidebar (N) > Strip tab > Volume ~0.1 (= -20 dB). Hover over Volume and press I to add
+     keyframes for fades.
+  4. Drag the strip's right end to frame 1195 if the track is longer.
+
+
+PART 5 - MAKE THE FINAL MP4 (frames + voice + music)
+----------------------------------------------------
+After all 1195 frames are rendered:
+  1. Open the script in the Scripting tab, change  FINAL_VIDEO = False  to  FINAL_VIDEO = True .
+  2. Run Script. (This rebuilds the scene and lays your rendered frames over it in the sequencer.
+     It does NOT re-render anything 3D.)
+  3. Ctrl+F12. In a few minutes you get  Lieli_final.mp4  next to lieli.blend
+     (H.264 video, AAC stereo audio, 1920x1080).
+  4. Play it in VLC or the Windows player and check the voice is in sync.
+If it says "no frame_*.png files found", the render folder is missing or empty.
+If it warns "only N of 1195 frames", some frames are missing - render those first (Part 2, step 3).
+Keep the PNG folder until you are happy; you can change the music and re-make the MP4 any time.
+
+
+HOW THE SHOTS CONNECT (version 3)
+---------------------------------
+There are no hard cuts in the studio any more. One camera, "CAM_Main", glides from shot to shot
+(about 1 s each, eased in and out). The shot cameras (CAM_Reveal, CAM_Assemble, ...) are still there:
+move one of them and the glide follows. Glide lengths are in MOVE = {...} in the script.
+The studio fades up from black after the intro logo and fades down before the end logo.
+The parts rise apart smoothly during the glide into the assembly, the turntable makes a full eased
+turn (no snap), and the shell eases back to Midnight while gliding into the hero shot.
+Look through CAM_Main when previewing (it is the active camera; Numpad 0).
+
+TIMELINE (what plays when)
+--------------------------
+  0.0  Logo sketches itself, then colours in   "Some days feel loud."
+  3.3  Reveal: eyes + LED ring switch on   "Meet Lieli, by Loculie."
+  6.6  Exploded assembly                   "Inside its cat-eared shell..."    CAT-EAR SHELL
+                                           "...an ESP32-S3 brain..."          BRAIN
+                                           "...five-thousand milliamp-hour"   POWER (battery lands, then the PCB)
+                                           "A tiny microphone listens..."     EARS & VOICE (face parts + shell land)
+ 21.3  Face close-up                       "Expressive eyes..."               EXPRESSIVE FACE
+                                           "...a slow, calming breath."       BREATHE TOGETHER (cyan loading ring)
+ 28.8  Buttons                             "Just press to talk." (button presses)  PUSH TO TALK
+                                           "Kind words, gentle reminders..."  GENTLE REMINDERS
+ 37.2  Colour montage (turntable)          "Choose your colour."  Midnight, Blossom, Sage, Honey, Terracotta, Oat
+ 43.0  Hero shot                           "Lieli."                            LISTENS · CARES · REMINDS
+ 45.4  Logo sketches itself + tagline      "A tiny friend, with a very big heart."
+ 49.8  End
+
+Do not change the T = {...} times in the script unless you also re-cut the voice; they are matched to
+voiceover_timed.wav. Label wording (CALLOUTS) and colours can be changed freely.

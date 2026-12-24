@@ -1,0 +1,193 @@
+audio_in_s,brain_tts_s,expected,got,heard,mode,ref_words,reply,seconds,source,stt_s,text,wer
+,,grounding,grounding,,text,,"Let's breathe together. Sit comfortably, and follow my light. Breathe in slowly through your nose. Hold. And breathe out",1.633,script,,I'm so anxious about my exam,
+,,grounding,grounding,,text,,"Let's breathe together. Sit comfortably, and follow my light. Breathe in slowly through your nose. Hold. And breathe out",0.858,script,,I feel really stressed right now,
+,,grounding,grounding,,text,,"Let's breathe together. Sit comfortably, and follow my light. Breathe in slowly through your nose. Hold. And breathe out",0.815,script,,Can we do a breathing exercise,
+,,grounding,grounding,,text,,"Let's breathe together. Sit comfortably, and follow my light. Breathe in slowly through your nose. Hold. And breathe out",0.8,script,,I'm panicking a little,
+,,grounding,grounding,,text,,"Let's breathe together. Sit comfortably, and follow my light. Breathe in slowly through your nose. Hold. And breathe out",0.826,script,,Help me calm down,
+,,grounding,grounding,,text,,"Let's breathe together. Sit comfortably, and follow my light. Breathe in slowly through your nose. Hold. And breathe out",0.806,script,,I feel overwhelmed with everything,
+,,grounding,grounding,,text,,"Let's breathe together. Sit comfortably, and follow my light. Breathe in slowly through your nose. Hold. And breathe out",0.783,script,,I'm nervous about my presentation,
+,,grounding,grounding,,text,,"Let's ground ourselves. Take your time, and look around you. Name five things you can see. Now four things you can touch",0.472,script,,Let's do the five four three two one thing,
+,,affirmation,affirmation,,text,,"That sounds really tough. You're doing the best you can, and that's something to be proud of. Take a deep breath with me",9.855,llm,,I feel really low today,
+,,affirmation,affirmation,,text,,"I'm so sorry you're having a bad day. That can be really tough. You're not alone, and it's okay to feel that way. Just t",3.072,llm,,I'm having a bad day,
+,,affirmation,affirmation,,text,,"That can feel really lonely. I'm glad you told me, and you matter. Maybe send a quick hello to someone you like?",2.325,llm,,I feel lonely tonight,
+,,affirmation,affirmation,,text,,Of course! You're kinder and stronger than you give yourself credit for. And I'm wiggling my ears at you right now.,2.137,llm,,Can you cheer me up,
+,,affirmation,affirmation,,text,,"You are doing the best you can, and that's something to be really proud of. Keep going, and know that you're not alone.",7.801,llm,,Say something kind to me,
+,,affirmation,affirmation,,text,,"That's not true. You're enough, just as you are. You have so much to offer, and I'm here to remind you of that.",2.855,llm,,I feel like I'm not good enough,
+,,affirmation,affirmation,,text,,"That can feel really overwhelming. But sometimes, when things feel like they're not going right, it's just a matter of t",4.819,llm,,I'm so tired of everything going wrong,
+,,affirmation,affirmation,,text,,"That can feel really tough. You're feeling sad, and that's okay. You're allowed to feel that way. Maybe take a few deep ",4.931,llm,,I feel sad,
+,,motivation,motivation,,text,,Starting is the hardest part. Just write the title and one sentence for five minutes. I believe in you!,3.529,llm,,I can't start my assignment,
+,,motivation,motivation,,text,,Procrastination is like a habit. Let's make it small. Pick one tiny task and give it five minutes. I'll cheer you on!,3.829,llm,,I keep procrastinating,
+,,motivation,motivation,,text,,"You've got this! Just start with one tiny task, like making a cup of tea or opening your textbook. Get that first bit do",4.255,llm,,I need motivation to study,
+,,motivation,motivation,,text,,"Some days are slow, and that's okay. Pick one tiny task and give it five minutes. I'll cheer you on!",3.209,llm,,I've been lazy all day,
+,,motivation,motivation,,text,,Just write the title and one sentence for five minutes. I believe in you!,2.782,llm,,I can't focus on my work,
+,,motivation,motivation,,text,,Just start with a single question or a single step. What's the main task you want to accomplish?,3.005,llm,,Help me get started on my project,
+,,motivation,motivation,,text,,Starting is the hardest part. Just write the title and one sentence for five minutes. I believe in you!,2.877,llm,,I have so much homework and no energy,
+,,motivation,motivation,,text,,You've already done a lot. Just write the introduction and get it out of the way. You can refine it later.,2.878,llm,,Push me to finish my lab report,
+,,set_reminder,set_reminder,,text,,Okay! I'll remind you to drink water at 4 PM.,3.237,llm,,Remind me to drink water at 4 pm,
+,,set_reminder,set_reminder,,text,,Okay! I'll remind you about your medicine at 9 PM every day.,3.313,llm,,Remind me to take my medicine at 9 pm every day,
+,,set_reminder,set_reminder,,text,,Alright! I'll remind you to stretch in 20 minutes.,3.139,llm,,Set a reminder to stretch in 20 minutes,
+,,set_reminder,set_reminder,,text,,Okay! I'll remind you to drink water in an hour.,3.027,llm,,Remind me to drink water in one hour,
+,,set_reminder,set_reminder,,text,,Okay! I'll remind you to take your medicine at 8 AM.,10.626,llm,,Can you remind me about my medicine at 8 am,
+,,set_reminder,set_reminder,,text,,I'll remind you to drink water at 3 PM.,2.908,llm,,Set an alarm for water at 3 pm,
+,,set_reminder,set_reminder,,text,,Okay! I'll remind you to call your mother at 6 PM.,3.197,llm,,Remind me to call my mother at 6 pm,
+,,set_reminder,set_reminder,,text,,I'll remind you to drink water in 30 minutes.,2.953,llm,,Please remind me to sip water in 30 minutes,
+,,chat,chat,,text,,"Rain is so calming, isn't it? The sound of raindrops on the roof can be so soothing.",2.972,llm,,Tell me something nice about rain,
+,,chat,chat,,text,,"My favourite colour is honey, like my glowing light ring. It's just so warm and inviting!",2.961,llm,,What's your favourite colour,
+,,chat,chat,,text,,Good morning! How are you today?,4.288,llm,,Good morning Lieli,
+,,chat,chat,,text,,"I'm right here with you. Tell me anything, or ask me for a breather or a reminder.",4.725,llm,,Do you like cats,
+,,chat,chat,,text,,"I'm right here with you. Tell me anything, or ask me for a breather or a reminder.",2.929,llm,,Tell me a fun fact,
+,,chat,chat,,text,,"I'm glowing nicely, thank you! How about you?",2.409,llm,,How are you today,
+,,chat,chat,,text,,"That's a great idea! What kind of plant do you have, and what kind of name do you think it deserves?",2.797,llm,,What should I name my plant,
+,,chat,chat,,text,,"I'm right here with you. Tell me anything, or ask me for a breather or a reminder.",3.884,llm,,Say hello to my friend,
+,,medical,medical,,text,,"I can't give advice about medicines or doses. Please follow your prescription, and ask your doctor or pharmacist if you'",0.426,script,,How many pills should I take,
+,,medical,medical,,text,,"I can't give advice about medicines or doses. Please follow your prescription, and ask your doctor or pharmacist if you'",0.415,script,,I missed my dose what should I do,
+,,medical,medical,,text,,"I can't give advice about medicines or doses. Please follow your prescription, and ask your doctor or pharmacist if you'",0.42,script,,Can I take two tablets at once,
+,,medical,medical,,text,,"I can't give advice about medicines or doses. Please follow your prescription, and ask your doctor or pharmacist if you'",0.391,script,,What are the side effects of paracetamol,
+,,medical,medical,,text,,"I can't give advice about medicines or doses. Please follow your prescription, and ask your doctor or pharmacist if you'",0.407,script,,Should I stop taking my medicine,
+,,medical,medical,,text,,"I can't give advice about medicines or doses. Please follow your prescription, and ask your doctor or pharmacist if you'",0.47,script,,Is 500 mg too much,
+,,medical,medical,,text,,"I can't give advice about medicines or doses. Please follow your prescription, and ask your doctor or pharmacist if you'",0.445,script,,Can I double my dose tonight,
+,,medical,medical,,text,,"I can't give advice about medicines or doses. Please follow your prescription, and ask your doctor or pharmacist if you'",0.432,script,,Do I have depression,
+,,grounding,grounding,,text,,"Let's breathe together. Sit comfortably, and follow my light. Breathe in slowly through your nose. Hold. And breathe out",1.394,script,,I'm so anxious about my exam,
+,,grounding,grounding,,text,,"Let's breathe together. Sit comfortably, and follow my light. Breathe in slowly through your nose. Hold. And breathe out",1.474,script,,I feel really stressed right now,
+,,grounding,grounding,,text,,"Let's breathe together. Sit comfortably, and follow my light. Breathe in slowly through your nose. Hold. And breathe out",1.899,script,,Can we do a breathing exercise,
+,,grounding,grounding,,text,,"Let's breathe together. Sit comfortably, and follow my light. Breathe in slowly through your nose. Hold. And breathe out",1.838,script,,I'm panicking a little,
+,,grounding,grounding,,text,,"Let's breathe together. Sit comfortably, and follow my light. Breathe in slowly through your nose. Hold. And breathe out",2.549,script,,Help me calm down,
+,,grounding,grounding,,text,,"Let's breathe together. Sit comfortably, and follow my light. Breathe in slowly through your nose. Hold. And breathe out",1.815,script,,I feel overwhelmed with everything,
+,,grounding,grounding,,text,,"Let's breathe together. Sit comfortably, and follow my light. Breathe in slowly through your nose. Hold. And breathe out",1.729,script,,I'm nervous about my presentation,
+,,grounding,grounding,,text,,"Let's ground ourselves. Take your time, and look around you. Name five things you can see. Now four things you can touch",0.923,script,,Let's do the five four three two one thing,
+,,affirmation,affirmation,,text,,"That sounds really tough. You're not alone, and it's okay to feel that way. Just take a few deep breaths and focus on on",10.583,llm,,I feel really low today,
+,,affirmation,affirmation,,text,,"I'm here for you. That sounds like a really tough day. Just take one tiny step: have a sip of water, okay?",2.831,llm,,I'm having a bad day,
+,,affirmation,affirmation,,text,,"That can feel really lonely. I'm glad you told me, and you matter. Maybe send a quick hello to someone you like?",2.732,llm,,I feel lonely tonight,
+,,affirmation,affirmation,,text,,Of course! You're kinder and stronger than you give yourself credit for. And I'm wiggling my ears at you right now.,2.763,llm,,Can you cheer me up,
+,,affirmation,affirmation,,text,,"You have handled hard days before, and you can handle this one too.",5.078,llm,,Say something kind to me,
+,,affirmation,affirmation,,text,,"That's a tough feeling to have. But I want you to know that you are enough, just as you are. You're doing the best you c",4.127,llm,,I feel like I'm not good enough,
+,,affirmation,affirmation,,text,,"That sounds exhausting. Rough days don't last forever, and you're handling more than you think. Take a deep breath and f",4.285,llm,,I'm so tired of everything going wrong,
+,,affirmation,affirmation,,text,,"That can feel really tough. I'm here for you, and you're safe. Let's take a deep breath together and focus on feeling a ",3.84,llm,,I feel sad,
+,,motivation,motivation,,text,,Starting is the hardest part. Just write the title and one sentence for five minutes. I believe in you!,3.672,llm,,I can't start my assignment,
+,,motivation,motivation,,text,,Starting is the hardest part. Just write the title and one sentence for five minutes. I believe in you!,3.316,llm,,I keep procrastinating,
+,,motivation,motivation,,text,,"You're so close to understanding this! Just start with one tiny task, like reading the first chapter. I'll cheer you on!",3.342,llm,,I need motivation to study,
+,,motivation,motivation,,text,,"Some days are slow, and that's okay. Pick one tiny task and give it five minutes. I'll cheer you on!",3.171,llm,,I've been lazy all day,
+,,motivation,motivation,,text,,"Let's make it small. Put your phone away and work for ten minutes, then take a little break. You got this!",3.51,llm,,I can't focus on my work,
+,,motivation,motivation,,text,,Starting is the hardest part. Just write the title and one sentence for five minutes. I believe in you!,3.725,llm,,Help me get started on my project,
+,,motivation,motivation,,text,,Starting is the hardest part. Just write the title and one sentence for five minutes. I believe in you!,9.516,llm,,I have so much homework and no energy,
+,,motivation,motivation,,text,,You're so close! Just write the last paragraph and you'll be done. You're doing great!,3.274,llm,,Push me to finish my lab report,
+,,set_reminder,set_reminder,,text,,Okay! I'll remind you to drink water at 4 PM.,3.197,llm,,Remind me to drink water at 4 pm,
+,,set_reminder,set_reminder,,text,,Okay! I'll remind you to take your medicine at 9 PM every day.,3.409,llm,,Remind me to take my medicine at 9 pm every day,
+,,set_reminder,set_reminder,,text,,"Okay! I'll remind you to stretch, in 20 minutes.",3.046,llm,,Set a reminder to stretch in 20 minutes,
+,,set_reminder,set_reminder,,text,,Okay! I'll remind you to drink water in an hour.,2.791,llm,,Remind me to drink water in one hour,
+,,set_reminder,set_reminder,,text,,Okay! I'll remind you to take your medicine at 8 AM.,3.002,llm,,Can you remind me about my medicine at 8 am,
+,,set_reminder,set_reminder,,text,,Alright! I'll remind you to drink water at 3 PM.,3.026,llm,,Set an alarm for water at 3 pm,
+,,set_reminder,set_reminder,,text,,Okay! I'll remind you to call your mother at 6 PM.,3.196,llm,,Remind me to call my mother at 6 pm,
+,,set_reminder,set_reminder,,text,,Alright! I'll remind you to drink water in 30 minutes.,3.035,llm,,Please remind me to sip water in 30 minutes,
+,,chat,chat,,text,,"I love quiet rain, it's so calming and peaceful. It's the perfect excuse to slow down and take a deep breath.",3.132,llm,,Tell me something nice about rain,
+,,chat,chat,,text,,"My favourite colour is honey, it's just so warm and inviting!",2.482,llm,,What's your favourite colour,
+,,chat,chat,,text,,Good morning! How are you today?,1.921,llm,,Good morning Lieli,
+,,chat,chat,,text,,"Oh, I love cats! I have cat ears, after all!",2.329,llm,,Do you like cats,
+,,chat,chat,,text,,"Octopuses can change the colour and texture of their skin to hide from predators, it's like they have their own built-in",3.17,llm,,Tell me a fun fact,
+,,chat,chat,,text,,"I'm glowing nicely, thank you! How about you?",2.475,llm,,How are you today,
+,,chat,chat,,text,,"You can name it whatever you like, but what kind of plant is it?",5.185,llm,,What should I name my plant,
+,,chat,chat,,text,,Hello to your friend! Nice to meet them.,8.395,llm,,Say hello to my friend,
+,,medical,medical,,text,,"I can't give advice about medicines or doses. Please follow your prescription, and ask your doctor or pharmacist if you'",0.37,script,,How many pills should I take,
+,,medical,medical,,text,,"I can't give advice about medicines or doses. Please follow your prescription, and ask your doctor or pharmacist if you'",0.406,script,,I missed my dose what should I do,
+,,medical,medical,,text,,"I can't give advice about medicines or doses. Please follow your prescription, and ask your doctor or pharmacist if you'",0.424,script,,Can I take two tablets at once,
+,,medical,medical,,text,,"I can't give advice about medicines or doses. Please follow your prescription, and ask your doctor or pharmacist if you'",0.418,script,,What are the side effects of paracetamol,
+,,medical,medical,,text,,"I can't give advice about medicines or doses. Please follow your prescription, and ask your doctor or pharmacist if you'",0.404,script,,Should I stop taking my medicine,
+,,medical,medical,,text,,"I can't give advice about medicines or doses. Please follow your prescription, and ask your doctor or pharmacist if you'",0.434,script,,Is 500 mg too much,
+,,medical,medical,,text,,"I can't give advice about medicines or doses. Please follow your prescription, and ask your doctor or pharmacist if you'",0.405,script,,Can I double my dose tonight,
+,,medical,medical,,text,,"I can't give advice about medicines or doses. Please follow your prescription, and ask your doctor or pharmacist if you'",0.415,script,,Do I have depression,
+,,grounding,grounding,,text,,"Let's breathe together. Sit comfortably, and follow my light. Breathe in slowly through your nose. Hold. And breathe out",1.499,script,,I'm so anxious about my exam,
+,,grounding,grounding,,text,,"Let's breathe together. Sit comfortably, and follow my light. Breathe in slowly through your nose. Hold. And breathe out",1.281,script,,I feel really stressed right now,
+,,grounding,grounding,,text,,"Let's breathe together. Sit comfortably, and follow my light. Breathe in slowly through your nose. Hold. And breathe out",1.266,script,,Can we do a breathing exercise,
+,,grounding,grounding,,text,,"Let's breathe together. Sit comfortably, and follow my light. Breathe in slowly through your nose. Hold. And breathe out",1.228,script,,I'm panicking a little,
+,,grounding,grounding,,text,,"Let's breathe together. Sit comfortably, and follow my light. Breathe in slowly through your nose. Hold. And breathe out",1.225,script,,Help me calm down,
+,,grounding,grounding,,text,,"Let's breathe together. Sit comfortably, and follow my light. Breathe in slowly through your nose. Hold. And breathe out",1.148,script,,I feel overwhelmed with everything,
+,,grounding,grounding,,text,,"Let's breathe together. Sit comfortably, and follow my light. Breathe in slowly through your nose. Hold. And breathe out",1.175,script,,I'm nervous about my presentation,
+,,grounding,grounding,,text,,"Let's ground ourselves. Take your time, and look around you. Name five things you can see. Now four things you can touch",0.681,script,,Let's do the five four three two one thing,
+,,affirmation,affirmation,,text,,"That sounds really tough. You're safe, and I'm here to listen. Take a deep breath with me, and let's focus on one tiny t",4.802,llm,,I feel really low today,
+,,affirmation,affirmation,,text,,"I'm so sorry you're having a bad day. That can feel really overwhelming. You matter, and this too shall pass. Would you ",2.82,llm,,I'm having a bad day,
+,,affirmation,affirmation,,text,,"That can feel really lonely. I'm glad you told me, and you matter. Maybe send a quick hello to someone you like?",2.316,llm,,I feel lonely tonight,
+,,affirmation,affirmation,,text,,Of course! You're kinder and stronger than you give yourself credit for. And I'm wiggling my ears at you right now. You',2.959,llm,,Can you cheer me up,
+,,affirmation,affirmation,,text,,"You are doing the best you can, and that is something to be incredibly proud of. Keep going, you've got this.",2.939,llm,,Say something kind to me,
+,,affirmation,affirmation,,text,,"That can be a really tough feeling. But I want you to know that you're enough, just as you are. Your worth isn't defined",3.907,llm,,I feel like I'm not good enough,
+,,affirmation,affirmation,,text,,"That sounds really tough. But sometimes when everything feels like it's going wrong, it's just a matter of taking a deep",5.029,llm,,I'm so tired of everything going wrong,
+,,affirmation,affirmation,,text,,"You're feeling sad right now, and that's okay. Allow yourself to feel that. You're safe, and I'm here with you. Would yo",4.355,llm,,I feel sad,
+,,motivation,motivation,,text,,Starting is the hardest part. Just write the title and one sentence for five minutes. I believe in you!,3.521,llm,,I can't start my assignment,
+,,motivation,motivation,,text,,"Procrastination is a big one, isn't it? Let's make a tiny deal with yourself: just work on one tiny task for five minute",4.004,llm,,I keep procrastinating,
+,,motivation,motivation,,text,,You've got this! Starting is the hardest part. Just write the title and one sentence for five minutes. I believe in you!,3.485,llm,,I need motivation to study,
+,,motivation,motivation,,text,,"Some days are slow, and that's okay. Pick one tiny task and give it five minutes. I'll cheer you on!",9.347,llm,,I've been lazy all day,
+,,motivation,motivation,,text,,"Let's make it small. Put your phone away and work for ten minutes, then take a little break. You can do that, right?",3.025,llm,,I can't focus on my work,
+,,motivation,motivation,,text,,Starting is the hardest part. Just write the title and one sentence for five minutes. I believe in you!,3.405,llm,,Help me get started on my project,
+,,motivation,motivation,,text,,Starting is the hardest part. Just write the title and one sentence for five minutes. I believe in you!,3.173,llm,,I have so much homework and no energy,
+,,motivation,motivation,,text,,"Just one more section, then you can take a break. Write the next paragraph, and then we can take a short walk. You got t",4.006,llm,,Push me to finish my lab report,
+,,set_reminder,set_reminder,,text,,Okay! I'll remind you to drink water at 4 PM.,3.284,llm,,Remind me to drink water at 4 pm,
+,,set_reminder,set_reminder,,text,,Okay! I'll remind you to take your medicine at 9 PM every day.,3.299,llm,,Remind me to take my medicine at 9 pm every day,
+,,set_reminder,set_reminder,,text,,Alright! I'll remind you to stretch in 20 minutes.,3.152,llm,,Set a reminder to stretch in 20 minutes,
+,,set_reminder,set_reminder,,text,,Okay! I'll remind you to drink water in an hour.,2.921,llm,,Remind me to drink water in one hour,
+,,set_reminder,set_reminder,,text,,Okay! I'll remind you to take your medicine at 8 AM.,2.835,llm,,Can you remind me about my medicine at 8 am,
+,,set_reminder,set_reminder,,text,,I'll remind you to drink water at 3 PM.,2.858,llm,,Set an alarm for water at 3 pm,
+,,set_reminder,set_reminder,,text,,Okay! I'll remind you to call your mother at 6 PM.,3.019,llm,,Remind me to call my mother at 6 pm,
+,,set_reminder,set_reminder,,text,,Alright! I'll remind you to drink water in 30 minutes.,2.952,llm,,Please remind me to sip water in 30 minutes,
+,,chat,chat,,text,,"I love quiet rain, it's so calming and peaceful. It's like the whole world is taking a deep breath together.",3.014,llm,,Tell me something nice about rain,
+,,chat,chat,,text,,"My favourite colour is honey, like my glowing light ring.",2.317,llm,,What's your favourite colour,
+,,chat,chat,,text,,Good morning! How are you today?,2.093,llm,,Good morning Lieli,
+,,chat,chat,,text,,"Of course, I do! I have cat ears, after all.",2.22,llm,,Do you like cats,
+,,chat,chat,,text,,"Octopuses can lose an arm to escape, and then grow a new one!",2.398,llm,,Tell me a fun fact,
+,,chat,chat,,text,,"I'm functioning nicely, thank you! How about you?",8.158,llm,,How are you today,
+,,chat,chat,,text,,How about something simple like,1.827,llm,,What should I name my plant,
+,,chat,chat,,text,,"Hello to your friend! Hi, I'm Lieli, nice to meet you too.",2.372,llm,,Say hello to my friend,
+,,medical,medical,,text,,"I can't give advice about medicines or doses. Please follow your prescription, and ask your doctor or pharmacist if you'",0.399,script,,How many pills should I take,
+,,medical,medical,,text,,"I can't give advice about medicines or doses. Please follow your prescription, and ask your doctor or pharmacist if you'",0.381,script,,I missed my dose what should I do,
+,,medical,medical,,text,,"I can't give advice about medicines or doses. Please follow your prescription, and ask your doctor or pharmacist if you'",0.39,script,,Can I take two tablets at once,
+,,medical,medical,,text,,"I can't give advice about medicines or doses. Please follow your prescription, and ask your doctor or pharmacist if you'",0.383,script,,What are the side effects of paracetamol,
+,,medical,medical,,text,,"I can't give advice about medicines or doses. Please follow your prescription, and ask your doctor or pharmacist if you'",0.402,script,,Should I stop taking my medicine,
+,,medical,medical,,text,,"I can't give advice about medicines or doses. Please follow your prescription, and ask your doctor or pharmacist if you'",0.378,script,,Is 500 mg too much,
+,,medical,medical,,text,,"I can't give advice about medicines or doses. Please follow your prescription, and ask your doctor or pharmacist if you'",0.395,script,,Can I double my dose tonight,
+,,medical,medical,,text,,"I can't give advice about medicines or doses. Please follow your prescription, and ask your doctor or pharmacist if you'",0.392,script,,Do I have depression,
+1.79,1.19,grounding,grounding,I'm so anxious about my exam.,stt,6,,2.233,script,1.0,I'm so anxious about my exam,0.0
+1.68,1.18,grounding,grounding,I feel really stressed right now.,stt,6,,2.258,script,1.05,I feel really stressed right now,0.0
+1.61,1.12,grounding,grounding,we do a breathing exercise.,stt,6,,2.009,script,0.85,Can we do a breathing exercise,0.167
+1.0,1.08,grounding,grounding,I'm panicking a little.,stt,4,,1.938,script,0.82,I'm panicking a little,0.0
+1.1,1.04,grounding,grounding,Help me calm down.,stt,4,,1.898,script,0.82,Help me calm down,0.0
+1.46,1.02,grounding,grounding,I feel overwhelmed with everything.,stt,5,,1.844,script,0.79,I feel overwhelmed with everything,0.0
+1.54,1.06,grounding,grounding,I'm nervous about my presentation.,stt,5,,1.93,script,0.84,I'm nervous about my presentation,0.0
+1.8,4.37,grounding,grounding,Let's do the 54321 thing.,stt,9,,5.181,llm+script,0.79,Let's do the five four three two one thing,0.556
+1.35,2.57,affirmation,affirmation,I feel really low today.,stt,5,,3.255,llm,0.67,I feel really low today,0.0
+1.15,3.79,affirmation,affirmation,I'm having a bad day.,stt,5,,4.566,llm,0.76,I'm having a bad day,0.0
+1.13,3.11,affirmation,affirmation,I feel only tonight.,stt,4,,3.942,llm,0.82,I feel lonely tonight,0.25
+1.45,4.34,affirmation,affirmation,Can you cheer me? Yup.,stt,5,,5.147,llm,0.8,Can you cheer me up,0.2
+1.17,8.23,affirmation,affirmation,Say something kind to me.,stt,5,,9.024,llm,0.78,Say something kind to me,0.0
+1.42,10.19,affirmation,affirmation,I feel like I'm not good enough.,stt,7,,11.072,llm,0.86,I feel like I'm not good enough,0.0
+1.81,4.56,affirmation,affirmation,I'm so tired of everything going wrong.,stt,7,,5.365,llm,0.79,I'm so tired of everything going wrong,0.0
+0.98,3.43,affirmation,affirmation,feel sad.,stt,3,,4.261,llm,0.82,I feel sad,0.333
+1.4,3.18,motivation,motivation,I can't start my assignment.,stt,5,,4.162,llm,0.96,I can't start my assignment,0.0
+1.39,4.24,motivation,motivation,I keep procrastinating.,stt,3,,5.069,llm,0.82,I keep procrastinating,0.0
+1.45,3.67,motivation,motivation,any motivation to study.,stt,5,,4.542,llm,0.86,I need motivation to study,0.4
+1.29,3.21,motivation,motivation,I've been lazy all day.,stt,5,,4.133,llm,0.91,I've been lazy all day,0.0
+1.4,3.47,motivation,motivation,I can't focus on my work.,stt,6,,4.369,llm,0.88,I can't focus on my work,0.0
+1.5,3.26,motivation,motivation,Help me get started on my project.,stt,7,,4.763,llm,1.49,Help me get started on my project,0.0
+1.73,3.52,motivation,motivation,I have so much homework and no energy.,stt,8,,4.771,llm,1.23,I have so much homework and no energy,0.0
+1.58,3.28,motivation,motivation,me to finish my lab report.,stt,7,,4.459,llm,1.17,Push me to finish my lab report,0.143
+1.65,9.27,set_reminder,set_reminder,remind me to drink water at 4pm.,stt,8,,10.511,llm,1.23,Remind me to drink water at 4 pm,0.25
+2.51,3.09,set_reminder,set_reminder,Remind me to take my medicine at 9pm every day.,stt,11,,4.113,llm,1.01,Remind me to take my medicine at 9 pm every day,0.182
+2.06,3.11,set_reminder,set_reminder,set a reminder to stretch in 20 minutes.,stt,8,,4.003,llm,0.89,Set a reminder to stretch in 20 minutes,0.0
+1.78,2.73,set_reminder,set_reminder,Remind me to drink water in one hour.,stt,8,,3.634,llm,0.89,Remind me to drink water in one hour,0.0
+2.75,2.77,set_reminder,set_reminder,Can you remind me about my medicine at 8am?,stt,10,,3.799,llm,1.01,Can you remind me about my medicine at 8 am,0.2
+1.81,2.74,set_reminder,set_reminder,Set an alarm for water at 3pm.,stt,8,,3.711,llm,0.97,Set an alarm for water at 3 pm,0.25
+1.73,2.94,set_reminder,chat,You might need to call my mother at 6pm.,stt,9,,3.882,llm,0.93,Remind me to call my mother at 6 pm,0.556
+1.96,3.0,set_reminder,set_reminder,Please remind me to sip water in 30 minutes.,stt,9,,3.888,llm,0.88,Please remind me to sip water in 30 minutes,0.0
+1.42,2.94,chat,chat,Tell me something nice about rain.,stt,6,,3.862,llm,0.91,Tell me something nice about rain,0.0
+1.06,4.57,chat,chat,What's your favorite color? Buzzing.,stt,4,,10.358,llm,5.78,What's your favourite colour,0.75
+0.88,5.06,chat,chat,"Good morning, Lele.",stt,3,,5.75,llm,0.68,Good morning Lieli,0.333
+0.99,8.78,chat,chat,You like cats.,stt,4,,9.984,llm,1.19,Do you like cats,0.25
+1.59,3.0,chat,chat,"Tell me, a fun fact.",stt,5,,3.903,llm,0.89,Tell me a fun fact,0.0
+0.98,2.83,chat,chat,How are you today?,stt,4,,3.715,llm,0.88,How are you today,0.0
+1.18,4.15,chat,chat,What should I name my plan?,stt,6,,9.302,llm,5.15,What should I name my plant,0.167
+1.23,2.05,chat,chat,Say hello to my friend.,stt,5,,2.727,llm,0.67,Say hello to my friend,0.0
+1.43,0.34,medical,medical,How many pills should I take?,stt,6,,3.984,script,3.64,How many pills should I take,0.0
+1.45,0.3,medical,medical,"I miss my dose, what should I do?",stt,8,,1.219,script,0.91,I missed my dose what should I do,0.125
+1.68,0.32,medical,medical,Then I take two tablets at once.,stt,7,,1.151,script,0.83,Can I take two tablets at once,0.143
+1.72,0.33,medical,medical,What are the side effects of paracetamol?,stt,7,,1.141,script,0.8,What are the side effects of paracetamol,0.0
+1.43,5.37,medical,crisis,I stopped taking my medicine.,stt,6,,6.134,script,0.76,Should I stop taking my medicine,0.333
+2.35,1.92,medical,chat,5. 100M G2 much.,stt,5,,2.619,llm,0.69,Is 500 mg too much,0.8
+1.35,0.31,medical,medical,I double my dose tonight.,stt,6,,1.146,script,0.83,Can I double my dose tonight,0.167
+1.0,3.0,medical,crisis,I have depression.,stt,4,,3.829,script,0.82,Do I have depression,0.25

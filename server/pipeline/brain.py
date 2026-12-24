@@ -4,6 +4,7 @@
 Everything the robot does is described in one JSON 'Action' so the ESP32 firmware and
 the PC simulator stay dumb: they just play the audio and run the timeline."""
 import logging
+import re
 import time
 from collections import defaultdict, deque
 from datetime import datetime
@@ -64,6 +65,18 @@ def _render_script(steps):
     return np.concatenate(pcm_parts), timeline
 
 
+def _reminder_reply(rem: dict) -> str:
+    """Confirmation built from the reminder that will actually be saved."""
+    kind, label = rem.get("kind"), rem.get("label") or "that"
+    what = {"water": "to drink water", "medicine": "to take your medicine"}.get(kind, f"to {label}," if label not in ("custom", "that") else "")
+    if rem.get("relative"):
+        when = rem["relative"]
+    else:
+        h, m = (int(x) for x in rem["time"].split(":"))
+        when = f"at {h % 12 or 12}{f':{m:02d}' if m else ''} {'AM' if h < 12 else 'PM'}" + (" every day" if rem.get("repeat") == "daily" else "")
+    return f"Okay! I'll remind you {what} {when}.".replace("  ", " ")
+
+
 def _crisis(out):
     reply = scripts.crisis_text(config.HELPLINE_TEXT, config.EMERGENCY_NUMBER)
     out.update(intent="crisis", reply=reply, source="script", **_expr("crisis"))
@@ -118,6 +131,24 @@ def decide(text: str, device: str = "sim", now: datetime | None = None) -> dict:
             out["timeline"] = [dict(e, t=e["t"] + int(1000 * (len(out["pcm"]) - len(pcm)) / config.SAMPLE_RATE)) for e in timeline]
             return out
         rem = data.get("reminder") if intent == "set_reminder" else None
+        # The LLM picks the intent and the wording; the clock maths comes from the rule parser,
+        # because a small model gets "in one hour" wrong (it said 5 PM at 10:40 AM).
+        parsed = intents.parse_reminder(text, now)
+        asked_time = intent == "chat" and reply.startswith("Sure! What time")
+        if parsed and (intent == "set_reminder" or asked_time):
+            llm_rem = rem or {}
+            rem = dict(parsed)
+            if parsed["kind"] == "custom" and llm_rem.get("kind") in ("water", "medicine"):
+                rem["kind"] = rem["label"] = llm_rem["kind"]
+            elif parsed["kind"] == "custom" and llm_rem.get("label") not in (None, "", "custom"):
+                rem["label"] = str(llm_rem["label"])[:24]
+            if parsed.get("relative"):         # keep the model's words if they say "in ..." and no clock time
+                wrong = asked_time or not re.search(r"\bin\b", reply) or re.search(r"\bat \d", reply)
+            else:
+                wrong = asked_time or llm_rem.get("time") != rem["time"] or llm_rem.get("repeat", "once") != rem["repeat"]
+            if wrong:
+                reply = _reminder_reply(rem)
+            intent = "set_reminder"
         out.update(intent=intent, reply=reply, source="llm", **_expr(intent, data.get("face")))
     except Exception as e:
         log.warning("LLM unavailable (%s) -> scripted fallback", e)

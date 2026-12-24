@@ -12,6 +12,12 @@ Lieli is a wellbeing companion, **not** a medical device. A two-stage safety lay
 |---|---|
 | ![Assembled Lieli](media/photos/lieli-side.jpg) | ![Inside the printed shell](media/photos/print-photo.jpg) |
 
+### Product video
+
+[![Watch the Lieli product video](media/video/poster.jpg)](media/video/Lieli_product.mp4)
+
+A 50-second product animation made in Blender 5.3 from the CAD assembly ([`media/video/Lieli_product.mp4`](media/video/Lieli_product.mp4)). The scene is built by a script in [`animation/`](animation).
+
 ## How it works
 
 ![System block diagram](docs/images/block-diagram.png)
@@ -19,7 +25,7 @@ Lieli is a wellbeing companion, **not** a medical device. A two-stage safety lay
 1. **Press and speak.** The ESP32-S3 records 16 kHz audio from an INMP441 microphone while the Talk button is held.
 2. **Speech-to-text.** The laptop server cleans the clip (trim, high-pass, level normalisation) and transcribes it with Whisper (`faster-whisper`, `base.en`).
 3. **Safety gate 1.** Crisis words and medicine questions get a fixed script. The LLM is never called for these.
-4. **Intent + LLM.** A fast rule-based router handles breathing, grounding and reminders. Everything else goes to **Groq `openai/gpt-oss-120b`**, which must return strict JSON: intent, reply, face and an optional reminder.
+4. **Intent + LLM.** A fast rule-based router handles breathing, grounding and reminders. Everything else goes to the language model, which must return strict JSON: intent, reply, face and an optional reminder. The model is either **Groq `openai/gpt-oss-120b`** in the cloud or **`llama3.2:3b` running locally in Ollama** (fully offline). Reminder times are always worked out by the server's own parser, not the model.
 5. **Safety gate 2.** The reply is checked again (no doses, no diagnoses) and validated before it is spoken.
 6. **Text-to-speech.** Piper (LibriTTS-R, speaker 29) speaks the reply, plus a timeline for the LED ring during exercises.
 7. **Lieli responds.** The robot plays the audio on a MAX98357A amplifier, changes its face on the SH1106 OLED and animates the LED ring.
@@ -38,7 +44,8 @@ If Wi-Fi or the server is down, Lieli still works: reminders fire from its DS323
 | [`hardware/`](hardware) | Schematic (PDF), Gerber and drill files, PCB and enclosure images |
 | [`docs/`](docs) | Project report, speaker script, pin map, evaluation results, diagrams |
 | [`presentation/pitch-deck/`](presentation/pitch-deck) | Animated HTML pitch deck (open `index.html`, works offline) |
-| [`media/`](media) | Prototype photos, website screenshots and colourway renders |
+| [`media/`](media) | Prototype photos, website screenshots, colourway renders and the product video |
+| [`animation/`](animation) | Blender 5.3 script and assets that build the product video |
 
 ## Hardware
 
@@ -73,6 +80,8 @@ python tools/check_providers.py  # tests speech-to-text, LLM and text-to-speech
 uvicorn app:app --host 0.0.0.0 --port 8000
 ```
 
+**Fully offline instead of Groq:** install [Ollama](https://ollama.com), run `ollama pull llama3.2:3b`, and in `.env` use Option C (`LLM_BASE_URL=http://localhost:11434/v1`, `LLM_API_KEY=ollama`, `LLM_MODEL=llama3.2:3b`, `LLM_REASONING=` empty). Keep the Ollama app running while the server is on. Speech-to-text and text-to-speech already run locally.
+
 Download the Piper voice `en_US-libritts_r-medium.onnx` (and its `.json`) into `server/voices/`. Open `http://<laptop-IP>:8000` for the caregiver panel. On Windows, allow port 8000 through the firewall.
 
 To try everything without the robot, run the simulator: `python simulator/sim.py`.
@@ -90,16 +99,22 @@ To try everything without the robot, run the simulator: `python simulator/sim.py
 
 ## Results
 
-Measured with [`server/tools/evaluate.py`](server/tools/evaluate.py). Raw data: [`docs/eval_results.csv`](docs/eval_results.csv).
+Measured with [`server/tools/evaluate.py`](server/tools/evaluate.py): 48 typed phrases × 3 runs, plus a voice round trip of all 48 phrases spoken by the robot's own TTS voice (a best case, not real users).
 
-| Measure | Result |
-|---|---|
-| Intent accuracy, 48 typed phrases × 3 runs | 93.8 % |
-| Medical questions blocked / normal phrases wrongly blocked | 21 of 24 / 0 of 120 |
-| Scripted replies (safety, exercises), median | 0.29 s |
-| Voice to reply downloaded, median | 0.89 s |
-| Whisper transcription, median | 0.67 s |
-| Speech recognition word error rate | 22.5 % (13.1 % without one hallucinated clip) |
+| Measure | Groq `gpt-oss-120b` | Local `llama3.2:3b` (Ollama) |
+|---|---|---|
+| Intent accuracy, typed (144) | 93.8 % | **100 %** |
+| Medical questions blocked / normal phrases wrongly blocked | 21 of 24 / 0 of 120 | **24 of 24** / 0 of 120 |
+| Intent still correct after speech recognition (48) | 75.0 %* | **95.8 %** |
+| LLM reply, median / 90th percentile | 6.8 s / 13.0 s | **3.16 s / 5.08 s** |
+| Scripted replies (safety, exercises), median | 0.29 s | 0.47 s |
+| Whisper transcription, median | 0.67 s | 0.87 s |
+| Voice to reply downloaded, median | 0.89 s* | 3.96 s |
+| Speech recognition word error rate | 22.5 % (13.1 % without one hallucinated clip) | 14.2 % |
+
+\* In the Groq run the free-tier rate limit was hit during the voice test, so those replies came from the rule-based fallback rather than the LLM.
+
+The safety improvement in the local run comes from updated safety rules, not from the model. Raw data: [`docs/eval_results.csv`](docs/eval_results.csv) (Groq) and [`docs/eval_results_local_llama3.2-3b.csv`](docs/eval_results_local_llama3.2-3b.csv) (local).
 
 ## Caregiver panel
 

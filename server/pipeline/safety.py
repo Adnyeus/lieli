@@ -19,6 +19,10 @@ _MEDICAL = [
     r"\binteract(ion)? with\b",
     r"\b(do|could|might) i have (depression|anxiety|adhd|ocd|bipolar|an? (illness|disorder|disease))\b",
     r"\bam i (depressed|bipolar|autistic)\b",
+    # dose questions that speech recognition garbles ("Then I take two tablets at once", "is 500 him due too much")
+    r"\b(\d+|two|three|four|five|six)\s+(tablets?|pills?|capsules?)\b",
+    r"\b(tablets?|pills?|capsules?)\s+at once\b",
+    r"\b(is|are)\s+\d{2,4}\b(\s+\w+){0,3}\s+too much\b",
 ]
 _CRISIS_RE = re.compile("|".join(_CRISIS), re.I)
 _MEDICAL_RE = re.compile("|".join(_MEDICAL), re.I)

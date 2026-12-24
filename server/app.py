@@ -16,6 +16,7 @@ The ESP32 (and the PC simulator) talk to this over plain HTTP on your Wi-Fi:
 """
 import io
 import logging
+import threading
 import time
 import uuid
 import wave
@@ -37,6 +38,23 @@ log = logging.getLogger("app")
 app = FastAPI(title="PocketPal brain")
 reminders.init()
 config.AUDIO_CACHE.mkdir(parents=True, exist_ok=True)
+
+
+def _warm_up():
+    """Load Whisper and the LLM in the background at start-up (a local Ollama model takes a few
+    seconds to load on its first request). The server answers requests meanwhile."""
+    t0 = time.time()
+    try:
+        stt.warm_up()
+    except Exception as e:
+        log.warning("Whisper warm-up failed: %s", e)
+    try:
+        from pipeline import llm
+        llm.respond("hello", [], _now())
+    except Exception as e:
+        log.warning("LLM warm-up failed: %s", e)
+    log.info("warm-up done in %.1f s", time.time() - t0)
+
 
 _audio: "OrderedDict[str, np.ndarray]" = OrderedDict()   # small in-memory LRU of replies
 TZ = ZoneInfo(config.TIMEZONE)
@@ -197,3 +215,7 @@ async def sample(request: Request, label: str = "unlabelled"):
 @app.get("/")
 def index():
     return FileResponse(config.HERE / "static" / "index.html")
+
+
+# start loading the models once everything above is defined
+threading.Thread(target=_warm_up, daemon=True).start()

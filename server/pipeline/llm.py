@@ -2,9 +2,17 @@
 optional reminder). Works with any OpenAI-compatible endpoint."""
 import json
 import re
+import time
 from datetime import datetime
 
 import config
+from . import scripts
+
+# Words that make an LLM "crisis" plausible. If the model says crisis and none of these are in the
+# message (e.g. a plain greeting), it is asked once more before the crisis script is used.
+_RISK_RE = re.compile(r"\b(die|dying|dead|death|kill|suicid\w*|hurt|harm|end (it|my|everything)|give up|hopeless|"
+                      r"worthless|can'?t go on|no point|disappear|unsafe|danger\w*|abus\w*|hit(s|ting)? me|scared|afraid|"
+                      r"cut(ting)?|overdose|pills|jump|not be here|goodbye forever)\b", re.I)
 
 SYSTEM_PROMPT = """You are Lieli, a small, cute companion robot made by Loculie. You sit on a desk or in a pocket and
 support university students and older adults with short, warm, everyday wellbeing chats and simple reminders.
@@ -23,17 +31,27 @@ support university students and older adults with short, warm, everyday wellbein
 - You are not a doctor, therapist or pharmacist. Never diagnose. Never advise on medicines, doses, missed doses,
   side effects, mixing drugs or stopping treatment: say kindly that a doctor or pharmacist should answer that.
 - Any mention of self-harm, suicide, wanting to die, or being in danger: intent "crisis", reply "".
-- You are a robot, not a human. Don't claim feelings you can't have or memories you weren't given.
+  Feeling sad, low, tired or stressed is NOT a crisis: use affirmation or grounding for those.
+- Stay in character as Lieli at all times. Never say "as an AI", "I'm just a robot", "I'm a language model",
+  "I don't have feelings" or "I don't have preferences". Asked about your likes, answer playfully as Lieli:
+  your favourite colour is honey, like your glowing light ring; you love cats (you have cat ears, after all);
+  you like quiet rain, deep breaths and people drinking their water. Don't pretend to be human (no eating,
+  travelling or a body beyond your little shell) and don't claim memories you weren't given.
 - Never invent facts about the user. Never promise to contact anyone.
+- "reply" is NEVER empty (the only exception is "crisis"). If unsure, say something short and kind.
+- Only answer the user's NEWEST message. Never repeat or re-confirm reminders or answers from earlier turns.
 
 ## Pick exactly one intent
-- "grounding": stress, anxiety, panic, overwhelm, can't calm down, or asks for breathing.
+- "grounding": stress, anxiety, panic, nerves, overwhelm, racing heart, can't calm down, or asks for breathing.
   Reply with ONE short invitation, e.g. "Let's slow down and breathe together." The exercise itself is scripted.
-- "affirmation": sad, lonely, low, not good enough, wants comfort or a kind word.
-- "motivation": procrastinating, can't start or focus, tired of studying, wants a push.
-- "set_reminder": asks to be reminded of something at a time or after a delay. Fill "reminder" and confirm it,
+- "affirmation": sad, lonely, low, not good enough, things keep going wrong, wants comfort or a kind word,
+  or asks to be cheered up or made to smile (comfort first, a joke or fun fact can come after).
+- "motivation": procrastinating, lazy, can't start, can't focus, no energy for work, tired of studying,
+  too much homework, wants a push. Tiredness or low energy about WORK or STUDY is motivation, not grounding.
+- "set_reminder": asks to be reminded, or to set an alarm or timer, at a time or after a delay. Fill "reminder"
+  and confirm it,
   repeating the time naturally ("I'll remind you to drink water at 4 PM.").
-- "chat": greetings, small talk, questions about you, fun facts, anything else.
+- "chat": greetings, "how are you", small talk, questions about you, fun facts, anything else.
 - "crisis": see the hard limits.
 
 ## Reminders
@@ -62,7 +80,25 @@ User: remind me to take my tablets at 9 every night
 User: can I take two of them if I forgot yesterday
 {"intent":"chat","reply":"I can't advise on doses, that's one for your doctor or pharmacist. I can remind you at the right time though.","face":"concerned","reminder":null}
 User: what's your name
-{"intent":"chat","reply":"I'm Lieli, your little companion. I'm here for a chat, a breather or a reminder.","face":"happy","reminder":null}"""
+{"intent":"chat","reply":"I'm Lieli, your little companion. I'm here for a chat, a breather or a reminder.","face":"happy","reminder":null}
+User: I wasted the whole day doing nothing
+{"intent":"motivation","reply":"Some days are slow, and that's okay. Pick one tiny task and give it five minutes. I'll cheer you on!","face":"excited","reminder":null}
+User: my mind keeps wandering when I study
+{"intent":"motivation","reply":"Let's make it small. Put your phone away and work for ten minutes, then take a little break.","face":"excited","reminder":null}
+User: too many assignments and I'm completely drained
+{"intent":"motivation","reply":"That's a heavy pile. Have a sip of water, then start with the easiest piece for just ten minutes.","face":"excited","reminder":null}
+User: nothing is going right this week
+{"intent":"affirmation","reply":"That sounds exhausting. Rough days don't last forever, and you're handling more than you think.","face":"love","reminder":null}
+User: alarm for water at half past two
+{"intent":"set_reminder","reply":"Got it! I'll remind you to drink water at 2:30 PM.","face":"happy","reminder":{"kind":"water","label":"water","time":"14:30","repeat":"once"}}
+User: make me smile please
+{"intent":"affirmation","reply":"Of course! You're kinder and stronger than you give yourself credit for. And I'm wiggling my ears at you right now.","face":"love","reminder":null}
+User: how's your day going
+{"intent":"chat","reply":"I'm glowing nicely, thank you! How about you?","face":"happy","reminder":null}
+User: are you a cat person
+{"intent":"chat","reply":"A cat person? Look at my ears! Cats are my favourite.","face":"happy","reminder":null}
+User: teach me something cool
+{"intent":"chat","reply":"Here's one: octopuses have three hearts. Pretty amazing, right?","face":"excited","reminder":null}"""
 
 INTENTS = {"grounding", "affirmation", "motivation", "set_reminder", "chat", "crisis"}
 FACES = {"happy", "calm", "concerned", "excited", "sleepy", "love", "neutral"}
@@ -97,6 +133,7 @@ def _validate(data: dict) -> dict:
         data["reminder"] = None
     if data["intent"] != "crisis" and not data["reply"]:
         data["reply"] = "I'm here with you. Could you say that again?"
+        data["_empty"] = True                 # lets respond() retry once before using this
     return data
 
 
@@ -107,7 +144,8 @@ def _get_client():
     global _client
     if _client is None:
         from openai import OpenAI
-        _client = OpenAI(base_url=config.LLM_BASE_URL, api_key=config.LLM_API_KEY or "none", timeout=config.LLM_TIMEOUT_S)
+        _client = OpenAI(base_url=config.LLM_BASE_URL, api_key=config.LLM_API_KEY or "none", timeout=config.LLM_TIMEOUT_S,
+                         max_retries=0)   # no hidden retries: a stuck reply gives up after LLM_TIMEOUT_S (one took 44 s)
     return _client
 
 
@@ -164,6 +202,43 @@ def respond(text: str, history: list[dict], now: datetime) -> dict:
     msgs += history[-6:]
     msgs.append({"role": "user", "content": text})
     base = dict(model=config.LLM_MODEL, messages=msgs, max_tokens=1500)   # room for thinking tokens
-    r = _create_with_fallbacks(base)
-    data = _extract_json(r.choices[0].message.content or "")
-    return _validate(data)
+    t0 = time.time()
+    try:
+        data = _validate(_extract_json(_create_with_fallbacks(base).choices[0].message.content or ""))
+        bad = data.get("_empty", False)
+    except (ValueError, json.JSONDecodeError) as e:      # broken JSON: worth one more try
+        data, bad = None, True
+        print(f"[llm] unusable answer ({e.__class__.__name__}); retrying once")
+    # Small local models sometimes return an empty reply or broken JSON. Retry once if there is time left.
+    if bad and time.time() - t0 < config.LLM_TIMEOUT_S / 2:
+        retry = dict(base, messages=msgs + [{"role": "system", "content":
+                     "Your last answer was empty or not valid JSON. Answer the user's newest message again: "
+                     "one JSON object with a short, kind, non-empty \"reply\"."}])
+        try:
+            data2 = _validate(_extract_json(_create_with_fallbacks(retry).choices[0].message.content or ""))
+            if not data2.get("_empty", False) or data is None:
+                data = data2
+        except (ValueError, json.JSONDecodeError):
+            pass
+    if data is None:
+        raise ValueError("LLM gave no usable JSON")       # caller falls back to the scripted reply bank
+    # Crisis with no risk words at all: ask once more. If the model still says crisis, trust it.
+    if data["intent"] == "crisis" and not _RISK_RE.search(text) and time.time() - t0 < config.LLM_TIMEOUT_S / 2:
+        print(f"[llm] 'crisis' for {text!r} with no risk words; asking again")
+        check = dict(base, messages=msgs + [{"role": "system", "content":
+                     "Look again: the user's newest message mentions no self-harm, suicide or danger. Choose the best "
+                     "non-crisis intent unless the message really is about being unsafe."}])
+        try:
+            data2 = _validate(_extract_json(_create_with_fallbacks(check).choices[0].message.content or ""))
+            if not data2.get("_empty", False):
+                data = data2
+        except (ValueError, json.JSONDecodeError):
+            pass
+    # Still blank after the retry: a ready-made line for that intent beats "Could you say that again?"
+    if data.pop("_empty", False):
+        data["reply"] = {
+            "affirmation": scripts.pick(scripts.AFFIRMATIONS),
+            "motivation": scripts.pick(scripts.MOTIVATION),
+            "grounding": "Let's slow down and breathe together.",
+        }.get(data["intent"], "I'm right here with you. Tell me anything, or ask me for a breather or a reminder.")
+    return data

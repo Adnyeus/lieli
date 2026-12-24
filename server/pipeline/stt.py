@@ -3,6 +3,9 @@ import io
 import wave
 
 import logging
+import os
+
+import re
 
 import numpy as np
 
@@ -47,6 +50,42 @@ def clean(pcm: np.ndarray, sr: int = config.SAMPLE_RATE) -> np.ndarray:
     return np.clip(y * gain, -32767, 32767).astype(np.int16)
 
 
+def _norm(tok: str) -> str:
+    return re.sub(r"[^\w']", "", tok.lower())
+
+
+def collapse_repeats(text: str) -> str:
+    """Text-only clean-up AFTER Whisper (never touches the audio):
+    - drops junk tokens with no letters or digits, like "//" (keeps normal punctuation attached to words)
+    - collapses a phrase of 2-8 words repeated back to back ("Good morning, Lealy. Good morning, Lealy. ...")
+    - collapses a single word repeated 3+ times ("8 8 8 8"), so "very very good" is left alone
+    If the clean-up would ever leave nothing, Whisper's original text is returned unchanged."""
+    original = (text or "").strip()
+    toks = [t for t in original.split() if re.search(r"\w", t)]
+    changed = True
+    while changed:
+        changed = False
+        for n in range(1, 9):
+            i = 0
+            while i + 2 * n <= len(toks):
+                a = [_norm(t) for t in toks[i:i + n]]
+                reps = 1
+                while toks[i + reps * n:i + (reps + 1) * n] and [_norm(t) for t in toks[i + reps * n:i + (reps + 1) * n]] == a:
+                    reps += 1
+                if reps >= (3 if n == 1 else 2) and any(a):
+                    toks = toks[:i + n] + toks[i + reps * n:]
+                    changed = True
+                i += 1
+    cleaned = " ".join(toks).strip()
+    return cleaned if cleaned else original
+
+
+def warm_up():
+    """Load Whisper before the first button press, so the first reply isn't slow."""
+    if config.STT_PROVIDER == "local":
+        transcribe((np.random.default_rng(0).normal(0, 30, config.SAMPLE_RATE)).astype(np.int16))
+
+
 def transcribe(pcm: np.ndarray, sr: int = config.SAMPLE_RATE) -> str:
     if len(pcm) < sr * 0.3:
         return ""
@@ -62,16 +101,29 @@ def transcribe(pcm: np.ndarray, sr: int = config.SAMPLE_RATE) -> str:
             _local_model = WhisperModel(config.STT_LOCAL_MODEL, device="cpu", compute_type="int8")
         audio = pcm.astype(np.float32) / 32768.0
         vad = dict(threshold=0.3, min_speech_duration_ms=120, min_silence_duration_ms=400, speech_pad_ms=300)
-        segs, _ = _local_model.transcribe(audio, language="en", beam_size=1, vad_filter=True, vad_parameters=vad)
+        # Same decoding as the version that heard your voices, with two safe changes:
+        #  - at most 3 tries (0.0 / 0.2 / 0.4) instead of 6, so one bad clip can't take 14 s
+        #  - after the VAD has found speech, Whisper may not throw a segment away as "silence"
+        #    (no_speech_threshold=None). Real mic audio is noisier than the test voice, so Whisper is
+        #    less sure of it; with one try only, it was dropping every segment.
+        opts = dict(language="en", beam_size=1, temperature=(0.0, 0.2, 0.4))
+        prompt = os.environ.get("STT_PROMPT", "").strip()      # optional, e.g. STT_PROMPT=Lieli in .env
+        if prompt:
+            opts["initial_prompt"] = prompt
+        segs, _ = _local_model.transcribe(audio, vad_filter=True, vad_parameters=vad, no_speech_threshold=None, **opts)
         text = " ".join(s.text.strip() for s in segs).strip()
         if not text:
             # VAD found nothing: try once without it, but only keep segments Whisper is
             # confident contain speech (stops it inventing "Thank you." from noise)
-            segs, _ = _local_model.transcribe(audio, language="en", beam_size=1, vad_filter=False)
-            text = " ".join(s.text.strip() for s in segs if s.no_speech_prob < 0.5 and s.avg_logprob > -1.0).strip()
+            segs, _ = _local_model.transcribe(audio, vad_filter=False, **opts)
+            segs = list(segs)
+            text = " ".join(s.text.strip() for s in segs if s.no_speech_prob < 0.6 and s.avg_logprob > -1.0).strip()
             if text:
                 log.info("VAD missed it; no-VAD pass heard %r", text)
-        return text
+            elif segs:
+                log.info("dropped as noise: %s", [(s.text.strip(), round(s.no_speech_prob, 2), round(s.avg_logprob, 2)) for s in segs])
+        log.info("heard: %r", text)
+        return collapse_repeats(text)
     if p == "openai_compat":
         from openai import OpenAI
         cli = OpenAI(base_url=config.STT_BASE_URL, api_key=config.STT_API_KEY or "none", timeout=20)
